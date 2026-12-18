@@ -47,12 +47,7 @@ We use it in two places: on the sofa from our phones, and on the computer. So th
 
 ## What I improved
 
-**The redesign.** The first version had a bright, warm sunset look with a lot of movement. I redesigned it to be calmer and more personal, with a subtle Moroccan feel:
-- ivory and sand backgrounds, with muted sage, clay and pale gold
-- a faint zellige star pattern and a slowly turning geometric rosette
-- Amiri headings
-
-All motion stops when the device is set to reduce motion.
+**The design.** The first version was bright and busy. I redesigned it to feel calmer and more personal, so it now reflects my own taste with a hint of my culture. The movement is gentle, and it stops completely on devices set to reduce motion.
 
 ## What's next
 
