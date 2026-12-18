@@ -1,33 +1,81 @@
-# moovies — Films to see
+# WatchWise
 
-A shared film watchlist for Sundos and Amir. It holds about 360 acclaimed films from two "greatest of all time" lists, the [Rotten Tomatoes 300](https://editorial.rottentomatoes.com/guide/best-movies-of-all-time/) and the [Sight and Sound 2022 poll](https://www.bfi.org.uk/sight-and-sound/greatest-films-all-time). The films are ordered from the easiest to watch to the most demanding.
+A film list that learns what my husband and I like. It holds 359 of the most acclaimed films ever made, puts the easiest to watch first, and keeps reordering the rest as we score what we watch.
 
-## How it works
+![WatchWise: the "Watch next" pick and the list, easiest films first](docs/screenshots/home.png)
 
-- **Easiest first:** each film has an ease score from 10 ("easy night in") to 1 ("very demanding"), based on pace, length, language, era and how heavy it is.
-- **Film notes:** every film card says what the film is about and why it's a must-see.
-- **Two scores:** after watching a film, we mark it watched and each give it a score from 1 to 10.
-- **The list learns:** it compares each score with our average and moves similar films (genre, director, language, era, length) up or down. Moved films show ▲ or ▼, and the Watched tab shows what it has learned about our taste.
-- **Synced:** scores are saved online, so they match on both our phones and the computer.
+**Built with:** HTML, CSS and JavaScript in one file · built with [Claude Code](https://claude.com/claude-code) · runs as a Claude artifact, which stores our scores
 
-## On the phone, like an app
+## Why I built this
 
-The site works on a computer and on the phone. On the iPhone it has its own **"moovies" icon** on the home screen, next to the other apps, so we can open it in one tap.
+We used to spend hours scrolling Netflix, Disney+ and the rest, looking for something to watch. Most nights we gave up and picked something just to stop scrolling, and it usually turned out mediocre.
 
-To make the icon:
+So I stopped scrolling and made our own list. It holds only films that critics agree are great, so there's no bad option on it. Its order matches what we're in the mood for: an easy night in sits near the top, and a three-hour black-and-white classic waits until we're ready for it.
+
+## What it does
+
+- **Only great films.** 359 films from two "best of all time" lists, the [Rotten Tomatoes 300](https://editorial.rottentomatoes.com/guide/best-movies-of-all-time/) and the [Sight and Sound 2022 critics' poll](https://www.bfi.org.uk/sight-and-sound/greatest-films-all-time). Together they mix crowd favourites with world cinema, every decade from the 1920s to today, and many languages.
+- **Easiest first.** Every film has an ease score from 10 ("easy night in") to 1 ("very demanding"), based on pace, length, language, era and how heavy it is. So light crowd-pleasers like *Toy Story* come first, and slower, older or heavier films come later.
+- **A reason to watch.** Every film card says what the film is about and why it's a must-see.
+- **Two scores, one list.** After a film, we tap "We watched it" and each give it a score from 1 to 10.
+- **The list learns.** Films similar to the ones we loved tend to move up, and films similar to the ones we didn't tend to move down. Each moved film shows ▲ or ▼ with how many places it moved from its spot in the ease order, and the Watched tab shows what the list has learned about our taste.
+- **Any order.** We don't have to follow the list. Whichever film we score, the rest still adjusts.
+
+## The hard parts
+
+### Making the list learn from our scores
+
+The list had to keep adjusting as we score films, but sensibly: one disappointing film shouldn't bury a whole genre.
+
+How it works now:
+1. Each film is described by a few simple features: its genres, director, language (English, subtitled, or silent / no dialogue), era, how demanding it is, black and white, and whether it runs 2.5 hours or more.
+2. After every score, the app compares it with our average score. If we liked a film more than usual, all of its features get a small boost; if we liked it less, they get a small penalty.
+3. Each film still to watch adds up the boosts and penalties of its own features, and that total moves it up or down from its "ease" position.
+
+Three safeguards keep it sensible:
+- **One score can't take over.** A feature only counts for a lot once several of our scored films share it, so one film can't swing it.
+- **Taste nudges, it doesn't take over.** The total boost or penalty a film can get is capped, so taste reorders the list without completely replacing the ease order.
+- **Learning starts slowly.** It needs at least two scored films to compare, and takes full effect from the fourth.
+
+### Feeling like an app on the phone, and a website on the computer
+
+We use it in two places: on the sofa from our phones, and on the computer. So the same page had to feel at home on both.
+
+- **The layout:** the film cards have three layouts and switch between them as the screen gets narrower, from a wide row on the computer to a stacked card on the phone. The "Watch next" film always stays at the top.
+- **Shared scores:** as a Claude artifact, it saves our scores in the artifact's online storage, so they're the same on both phones and the computer.
+- **A home-screen icon:** on the iPhone it gets its own icon next to the other apps, so it opens in one tap like a real app (see the steps below).
+
+## What I improved
+
+**The redesign.** The first version had a bright, warm sunset look with a lot of movement. I redesigned it to be calmer and more personal, with a subtle Moroccan feel:
+- ivory and sand backgrounds, with muted sage, clay and pale gold
+- a faint zellige star pattern and a slowly turning geometric rosette
+- Amiri headings
+
+All motion stops when the device is set to reduce motion.
+
+## What's next
+
+- **New films from around the world, added automatically.** I'd like the app to use an API to find new releases from any country, check that reliable critics rate them highly, and add only those. Each new film would get its ease score and slot into the right place in our list.
+
+## Use it yourself
+
+The whole app is `index.html`. Open it in a browser and it works straight away: you'll see the list, ordered and ready to score. Opened as a plain file, it saves scores in that browser only. Syncing between devices needs it to run as a Claude artifact, which stores the scores online.
+
+<details>
+<summary><b>Add it to the iPhone home screen</b></summary>
 
 1. In the **Shortcuts** app, tap **+**, add the **Open URLs** action, and paste the app's link.
-2. Name the shortcut **moovies**.
+2. Name the shortcut **WatchWise**.
 3. Tap **Share**, then **Add to Home Screen**.
-4. Tap the small icon, choose **Choose Photo**, and pick a picture of the last film we watched.
+4. Tap the small icon, choose **Choose Photo**, and pick a picture of the last film you watched.
 
-When we watch a new film, we change the icon to that film's picture by removing the icon and adding it again.
+When you watch a new film, change the icon to that film's picture by removing the icon and adding it again.
 
-## Look
-
-The design is subtle and Moroccan-inspired: ivory and sand, muted sage, clay and pale gold, a faint zellige star pattern, a slowly turning geometric rosette and Amiri headings. All motion stops when the device asks for reduced motion.
+</details>
 
 ## Files
 
-- `index.html`: the whole app in one file (films, notes, ordering and the design). It runs as a Claude artifact, which stores the scores.
-- `notes.txt`: the "what it's about" and "why it's a must-see" text for each film.
+- `index.html`: the whole app in one file (the films, the notes, the ordering and the design).
+- `notes.txt`: the "what it's about" and "why it's a must-see" text for each film, one line per film.
+- `docs/screenshots/`: images for this README.
