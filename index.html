@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Films to see</title>
+<meta name="claude:search" content="A shared watchlist of about 360 acclaimed films drawn from two best-of-all-time lists, ordered from the easiest to watch to the most demanding. Two people mark films as watched and each gives a score from 1 to 10, and the order of the remaining films adjusts to their taste. Each film card says what the film is about and why it is a must-see. Moroccan-inspired look: soft ivory and sand with muted sage teal, clay and pale gold, a faint zellige star pattern, Amiri serif headings, a slowly turning geometric rosette, a band of scrolling titles and a ranked list of film cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8f4ec;--ink:#2e2721;--mute:#5c5044;--teal:#3e625b;--teal2:#4c746c;--terra:#9a5b44;--gold:#b49a62;--gold2:#cdb88a;--line:#e8decc;--card:#fffcf6;--chip:#f1ebdf;--sand:#efe6d6;
+ --zel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23b49a62' stroke-width='1'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Cpath d='M0 28h11M45 28h11M28 0v11M28 45v11'/%3E%3C/g%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--zel);opacity:.09;pointer-events:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal2);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px;position:relative}
+/* soft lantern light drifting behind the page */
+.sky{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.sky i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.18}
+.sky i:nth-child(1){width:420px;height:420px;background:var(--gold2);left:-140px;top:35vh;animation:drift 48s ease-in-out infinite alternate}
+.sky i:nth-child(2){width:380px;height:380px;background:var(--terra);right:-120px;top:62vh;opacity:.1;animation:drift 56s ease-in-out infinite alternate-reverse}
+.sky i:nth-child(3){width:320px;height:320px;background:var(--teal2);left:40vw;top:88vh;opacity:.08;animation:drift 64s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(16vw,-28vh) scale(1.2)}}
+/* header: deep teal courtyard with a faint zellige pattern and a slowly turning rosette */
+header{background:var(--sand);color:var(--ink);position:relative;overflow:hidden;padding:34px 0 0}
+header::before{content:"";position:absolute;inset:0;background:var(--zel);opacity:.2}
+.rosette{position:absolute;width:520px;height:520px;right:-150px;top:-170px;opacity:.32;animation:turn 160s linear infinite}
+.rosette svg{width:100%;height:100%}
+@keyframes turn{to{transform:rotate(360deg)}}
+.dots i{position:absolute;bottom:-20px;width:5px;height:5px;transform:rotate(45deg);background:var(--gold);opacity:.45;animation:rise 16s linear infinite}
+@keyframes rise{to{transform:translateY(-440px) rotate(225deg);opacity:0}}
+h1{font:700 clamp(44px,7vw,76px)/1.05 Amiri,Georgia,serif;margin:0;position:relative}
+.lede{max-width:62ch;margin:10px 0 20px;font-size:17px;position:relative;color:var(--mute)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 40px;margin-bottom:24px;position:relative}
+.stats b{display:block;font:700 40px/1 Amiri,serif;color:var(--terra)}
+.stats span{font-size:14px;color:var(--mute)}
+.next{position:relative;color:var(--ink);background:var(--card);border-radius:18px 18px 0 0;padding:26px 22px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:14px 24px;align-items:center;border-top:2px solid var(--gold2)}
+.next::before{content:"";position:absolute;left:50%;top:-9px;width:14px;height:14px;margin-left:-7px;background:var(--gold2);transform:rotate(45deg);box-shadow:0 0 0 4px var(--sand)}
+.next .k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:4px}
+.next .t{font:700 clamp(30px,4.2vw,42px)/1.1 Amiri,serif}
+.next .m{color:var(--mute);font-size:14px}
+.next p{margin:0;font-size:15px}
+@media(max-width:820px){.next{grid-template-columns:minmax(0,1fr)}}
+/* title band, edged with small gold diamonds */
+.strip{background:#e4d6bf;color:var(--ink);border-block:1px solid var(--line);overflow:hidden;position:relative;padding:15px 0;
+ background-image:linear-gradient(45deg,transparent 40%,var(--gold) 40% 60%,transparent 60%),linear-gradient(-45deg,transparent 40%,var(--gold) 40% 60%,transparent 60%),linear-gradient(45deg,transparent 40%,var(--gold) 40% 60%,transparent 60%),linear-gradient(-45deg,transparent 40%,var(--gold) 40% 60%,transparent 60%);
+ background-size:14px 6px;background-position:0 3px,0 3px,0 calc(100% - 3px),0 calc(100% - 3px);background-repeat:repeat-x}
+.strip div{display:flex;width:max-content;animation:roll 180s linear infinite;font:400 20px/1 Amiri,serif;letter-spacing:.3px}
+.strip span{padding:0 22px;white-space:nowrap}
+.strip span::after{content:"✦";margin-left:44px;color:var(--terra)}
+.strip:hover div,.strip:active div{animation-play-state:paused}
+@keyframes roll{to{transform:translateX(-50%)}}
+/* controls */
+.tabs{display:flex;gap:6px;padding-top:20px}
+.tab{background:var(--card);border:1px solid var(--line);padding:10px 18px;min-height:44px;font-weight:600;border-radius:10px;cursor:pointer;color:var(--mute)}
+.tab[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#f6efe2}
+.bar{display:flex;flex-wrap:wrap;gap:10px;padding:14px 0;align-items:center}
+.bar input,.bar select{min-height:44px;font-size:16px;border:1px solid #a8987c;border-radius:10px;padding:0 12px;background:var(--card)}
+.bar input[type=search]{flex:1 1 220px}
+::placeholder{color:var(--mute);opacity:1}
+.note{font-size:14px;color:var(--mute);padding:0 0 10px}
+.note.warn{color:#9a3416}
+/* film cards */
+ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.25fr) auto;gap:8px 22px;padding:20px;background:var(--card);border-radius:14px;box-shadow:0 2px 14px rgba(60,40,20,.06);align-items:start;border:1px solid var(--line)}
+.row.fresh{animation:pop .6s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}
+.row:hover{border-color:var(--gold2);box-shadow:0 6px 24px rgba(60,40,20,.1)}
+.n{font:700 36px/1 Amiri,serif;color:var(--terra);text-align:right}
+.mv{display:block;font:700 12px/1.2 Inter,sans-serif;margin-top:4px}
+.mv.up{color:#3d6b45}.mv.dn{color:#9a3b2e}
+.ti{font:700 21px/1.25 Amiri,serif}
+.ti small{font:500 15px Inter,sans-serif;color:var(--mute)}
+.meta{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.chip{font-size:13px;padding:2px 10px;border-radius:6px;background:var(--chip)}
+.src{font-size:13px;padding:1px 9px;border-radius:6px;border:1px solid var(--teal2);color:var(--teal2);font-weight:600}
+.why{font-size:13px;color:var(--mute);margin-top:6px}
+.ease{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:8px}
+.meter{display:flex;gap:4px;padding:0 2px}.meter i{width:8px;height:8px;transform:rotate(45deg);background:var(--line)}
+.meter i.on{background:var(--terra)}
+.about{font-size:15px;border-left:2px solid var(--gold2);padding-left:16px}
+.about h4{margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal2)}
+.about p{margin:0 0 10px}.about p:last-child{margin:0}
+.act{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--teal);color:#f6efe2;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--teal2)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--gold)}
+.btn.ghost:hover{background:var(--chip)}
+.sc{display:flex;gap:14px;font-size:14px;flex-wrap:wrap;justify-content:flex-end}
+.sc b{font:700 26px/1 Amiri,serif;color:var(--terra);margin-inline-start:4px}
+@media(max-width:980px){.row{grid-template-columns:48px minmax(0,1fr) auto}.act{grid-column:3;grid-row:1}.about{grid-column:2/-1}}
+@media(max-width:640px){.row{grid-template-columns:40px minmax(0,1fr);padding:16px}.about,.act{grid-column:2;grid-row:auto}.act{flex-direction:row;align-items:center;flex-wrap:wrap}.n{font-size:28px}}
+.taste{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;padding:6px 0 16px}
+.taste div{background:var(--sand);color:var(--ink);border-radius:14px;padding:14px 18px}
+.taste div+div{background:var(--chip);color:var(--ink)}
+.taste h3{margin:0 0 6px;font:700 19px Amiri,serif}
+.taste p{margin:0;font-size:15px}
+.morebar{display:flex;gap:10px;justify-content:center;margin:24px 0 40px}
+#dlg{position:fixed;inset:0;background:rgba(46,39,33,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#dlg.open{display:flex}
+.box{background:var(--card);border-radius:16px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto;border-top:6px solid var(--gold2);background-image:linear-gradient(var(--card),var(--card));position:relative}
+.box h2{font:700 32px/1.1 Amiri,serif;margin:0 0 4px}
+.who{margin:16px 0 6px;font-weight:700}
+.pick{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.pick button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer;padding:0}
+.pick button[aria-pressed=true]{background:var(--teal);color:#f6efe2;border-color:var(--teal)}
+.foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:20px}
+.names{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
+.names input{width:150px;min-height:44px;border:1px solid #a8987c;border-radius:10px;padding:0 12px;background:var(--card);font-size:16px}
+footer{font-size:14px;color:var(--mute);padding:10px 0 40px;border-top:1px solid var(--line);margin-top:10px}
+footer a{color:inherit}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<header>
+ <div class="rosette" aria-hidden="true"><svg viewBox="-28 -28 256 256" fill="none" stroke="#b49a62" stroke-width="1.2"><g transform="translate(100 100)"><rect x="-36" y="-36" width="72" height="72" transform="rotate(0)"/><rect x="-36" y="-36" width="72" height="72" transform="rotate(45)"/><rect x="-62" y="-62" width="124" height="124" transform="rotate(0)"/><rect x="-62" y="-62" width="124" height="124" transform="rotate(45)"/><rect x="-88" y="-88" width="176" height="176" transform="rotate(0)"/><rect x="-88" y="-88" width="176" height="176" transform="rotate(45)"/><circle r="20"/><circle r="96"/></g></svg></div>
+ <div class="dots" aria-hidden="true"><i style="left:8%;animation-delay:0s"></i><i style="left:22%;animation-delay:-4s"></i><i style="left:37%;animation-delay:-8s"></i><i style="left:55%;animation-delay:-2s"></i><i style="left:71%;animation-delay:-6s"></i><i style="left:88%;animation-delay:-10s"></i></div>
+ <div class="wrap">
+  <h1>Films to see</h1>
+  <p class="lede">The Rotten Tomatoes 300 best and the Sight and Sound greatest films, easiest to watch first. Score each one you see and the rest of the list reorders around what you both enjoyed.</p>
+  <div class="stats" id="stats"></div>
+  <div class="next" id="next"></div>
+ </div>
+</header>
+<div class="strip" aria-hidden="true"><div id="ticker"></div></div>
+<main class="wrap">
+ <div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="tab-todo" aria-selected="true">To watch</button>
+  <button class="tab" role="tab" id="tab-done" aria-selected="false">Watched</button>
+ </div>
+ <div class="bar">
+  <input type="search" id="q" placeholder="Search title or director" aria-label="Search">
+  <select id="genre" aria-label="Genre"><option value="">All genres</option></select>
+  <select id="src" aria-label="List">
+   <option value="">Both lists</option><option value="R">Rotten Tomatoes</option><option value="B">Sight and Sound</option><option value="RB">On both lists</option>
+  </select>
+  <select id="len" aria-label="Length">
+   <option value="">Any length</option><option value="100">Under 1h 40m</option><option value="130">Under 2h 10m</option>
+  </select>
+ </div>
+ <div class="note" id="status">Loading your scores…</div>
+ <div id="taste"></div>
+ <ol id="list"></ol>
+ <div class="morebar"><button class="btn ghost" id="less" hidden>Show less</button><button class="btn" id="more" hidden>Show more</button></div>
+ <footer>
+  <div class="names">Names: <input id="nameA" aria-label="First person's name"> <input id="nameB" aria-label="Second person's name"></div>
+  <p>Ease to watch is Claude's estimate (pace, length, language, era, how heavy the film is), from 10 (easy night in) to 1 (very demanding). Sources: <a href="https://editorial.rottentomatoes.com/guide/best-movies-of-all-time/">Rotten Tomatoes</a> · <a href="https://www.bfi.org.uk/sight-and-sound/greatest-films-all-time">Sight and Sound 2022</a>.</p>
+ </footer>
+</main>
+
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+ <div class="box">
+  <h2 id="dlgT"></h2>
+  <div class="meta" id="dlgM"></div>
+  <div class="who" id="whoA"></div><div class="pick" id="pickA"></div>
+  <div class="who" id="whoB"></div><div class="pick" id="pickB"></div>
+  <div class="foot">
+   <button class="btn ghost" id="unwatch">Not watched</button>
+   <button class="btn" id="done">Done</button>
+  </div>
+ </div>
+</div>
+
+<script type="text/plain" id="notes">
+The Godfather|The ageing head of a New York Mafia family hands power to his reluctant youngest son, Michael, who turns out to be the most ruthless of them all.|It set the template for every crime saga after it, with Brando and Pacino at their peak. Many critics call it the best American film ever made.
+Seven Samurai|A poor farming village hires seven out-of-work samurai to defend it from bandits who return every harvest.|It invented the "assemble a team" story behind countless action films, and its final battle in the rain is still thrilling 70 years on.
+Casablanca|In wartime Morocco, a cynical nightclub owner's old love walks into his bar needing his help to escape the Nazis.|Almost every line is quotable, and it is the classic Hollywood romance: funny, sad, political and perfectly paced.
+Rear Window|Stuck in his flat with a broken leg, a photographer spies on his neighbours and becomes convinced one of them has committed murder.|Hitchcock turns the audience into the peeping tom. It is a masterclass in suspense set almost entirely in one room.
+L.A. Confidential|Three very different 1950s Los Angeles cops are pulled into a web of corruption after a massacre at a coffee shop.|A twisty, glamorous noir with a brilliant cast (Russell Crowe, Guy Pearce, Kim Basinger) and a plot that clicks into place perfectly.
+On the Waterfront|A washed-up boxer working on the New York docks must decide whether to testify against the corrupt union boss who controls his life.|Marlon Brando's "I coulda been a contender" scene changed screen acting forever. It won eight Oscars.
+Chinatown|A private eye hired for a routine adultery case in 1930s Los Angeles uncovers a conspiracy over the city's water supply.|Often called the greatest screenplay ever written, with one of the darkest and most famous endings in film.
+Modern Times|Chaplin's Little Tramp struggles to survive the factory machines, prisons and poverty of the Great Depression.|Chaplin's last silent-style film is both hilarious and political, and the factory-gears scene is one of cinema's iconic images.
+The Battle of Algiers|A near-documentary recreation of the Algerian fight for independence from France in the 1950s, seen from both sides.|It looks so real that audiences thought it was newsreel. It is still studied by film schools and armies alike.
+Schindler's List|A German businessman who joins the Nazi party ends up saving more than a thousand Jewish workers during the Holocaust.|Spielberg's most personal film and a landmark Holocaust drama that won seven Oscars, including Best Picture.
+12 Angry Men|Twelve jurors locked in one hot room must decide a teenager's fate, and one man refuses to vote guilty.|A gripping thriller made of nothing but conversation, and a timeless lesson in doubt, prejudice and justice.
+All About Eve|A star-struck young fan worms her way into the life of an ageing Broadway star and starts taking over.|Bette Davis is magnificent, and the dialogue is razor sharp. It won six Oscars including Best Picture.
+Parasite|A poor Seoul family cons its way, one by one, into working for a rich household, until a secret in the basement changes everything.|The first non-English film to win the Best Picture Oscar. It is funny, shocking and impossible to predict.
+Singin' in the Rain|As Hollywood switches from silent films to talkies, a star, his best friend and a talented newcomer try to save a disastrous picture.|The most joyful musical ever made, packed with legendary dance numbers including the title song.
+Stop Making Sense|Talking Heads perform a concert in which the stage and band build up song by song, ending in David Byrne's giant suit.|Widely called the greatest concert film of all time: pure energy, filmed with real style.
+Sunset Boulevard|A struggling screenwriter becomes trapped in the mansion of a forgotten silent movie star planning her comeback.|A dark, witty look at Hollywood told by a dead man, with the immortal line "I'm ready for my close-up."
+Toy Story|Woody, a cowboy doll, feels threatened when a flashy space-ranger toy, Buzz Lightyear, becomes his owner's favourite.|The first fully computer-animated feature film. It changed animation forever and is still funny and moving.
+The Third Man|A writer arrives in post-war Vienna to visit his friend Harry Lime and finds he has just died in mysterious circumstances.|Tilted camera angles, a famous zither score and Orson Welles' entrance make it one of the coolest films ever shot.
+Toy Story 2|Woody is stolen by a toy collector and discovers he was once a famous TV star, while Buzz leads a rescue mission.|A rare sequel that matches the original, with real emotional depth in Jessie's story.
+Top Gun: Maverick|Decades later, Maverick returns to train a new generation of fighter pilots for a near-impossible mission.|Real flying, real G-forces and huge crowd-pleasing spectacle. It is seen as a high point of the modern blockbuster.
+Star Wars: A New Hope|A farm boy joins a princess, a smuggler and an old Jedi to fight the evil Galactic Empire.|It changed blockbusters, special effects and pop culture forever.
+Godzilla Minus One|In devastated post-war Japan, a guilt-ridden former kamikaze pilot faces a monster that threatens what is left of the country.|A monster film with a real heart. Its effects on a small budget won the Oscar for Visual Effects.
+Cool Hand Luke|A rebellious man sentenced to a Southern chain gang refuses to let the system break his spirit.|Paul Newman at his most charismatic, and the source of "What we've got here is failure to communicate."
+The Philadelphia Story|A wealthy socialite's wedding plans are thrown into chaos by her ex-husband and a tabloid reporter.|Katharine Hepburn, Cary Grant and James Stewart together in one of the sparkliest romantic comedies ever.
+How to Train Your Dragon|A clumsy Viking boy secretly befriends an injured dragon, the very creature his village is sworn to kill.|Thrilling flying scenes, a gorgeous score and a heartfelt story. It is one of DreamWorks' best films.
+M|Berlin's police and its criminal underworld both hunt a child murderer who is terrorising the city.|Fritz Lang's first sound film invented the serial-killer thriller, and Peter Lorre's performance is unforgettable.
+Citizen Kane|Reporters try to uncover the meaning of "Rosebud", the last word of a dead newspaper tycoon.|For decades it topped every "greatest film" poll for its revolutionary camera work and storytelling.
+The Godfather Part II|Michael Corleone tightens his grip on the family empire, intercut with his father's youth as an immigrant in New York.|One of the few sequels many think beats the original. De Niro won an Oscar playing young Vito.
+Three Colors: Red|A Geneva model runs over a dog and is drawn into the life of a retired judge who eavesdrops on his neighbours.|The beautiful final part of Kieślowski's trilogy: a film about fate and chance connections.
+The Decalogue|Ten one-hour stories set in one Warsaw housing estate, each inspired by one of the Ten Commandments.|Directors like Stanley Kubrick called it a masterpiece. Each episode is a small moral puzzle, and you can watch it one at a time.
+A Separation|An Iranian couple's divorce sets off a chain of events involving a hired carer, a miscarriage and a court case.|A gripping moral drama where everyone is partly right. It won the Oscar for Best Foreign Language Film.
+The Kid|The Little Tramp finds an abandoned baby and raises him as his own, until the authorities try to take him away.|Chaplin's first feature mixes slapstick with real tears and is only about an hour long.
+Summer of Soul|Lost footage of the 1969 Harlem Cultural Festival, with Stevie Wonder, Nina Simone, Sly and the Family Stone and more.|Questlove rescued a forgotten "Black Woodstock" and won the Oscar for Best Documentary.
+Toy Story 3|As Andy leaves for college, his toys end up at a daycare centre ruled by a sweet-smelling but sinister teddy bear.|It has one of the most emotional endings in animation and won the Oscar for Best Animated Feature.
+Finding Nemo|A nervous clownfish crosses the ocean to find his son, helped by a forgetful blue tang named Dory.|Stunning underwater animation and endless laughs. It is a modern family classic.
+Dr. Strangelove|A deranged general launches a nuclear attack on the Soviet Union and the leaders in the War Room scramble to stop it.|The funniest film about the end of the world, with Peter Sellers in three roles.
+Still: A Michael J. Fox Movie|Michael J. Fox tells his own story, from teenage star of Back to the Future to living with Parkinson's disease.|Funny, honest and creatively edited. It is a documentary that feels like a Hollywood movie.
+Sinners|In 1932 Mississippi, twin brothers return home to open a juke joint, and their opening night draws something supernatural.|Ryan Coogler mixes blues music, history and vampire horror into one of the most acclaimed films of 2025.
+Up|A grumpy widower ties thousands of balloons to his house to fly to South America, with a boy scout stowaway.|Its opening ten minutes are among the most moving in film, followed by a wonderful adventure.
+The Wages of Fear|Four desperate men are paid to drive trucks loaded with nitroglycerine across terrible South American roads.|One of the most nail-biting thrillers ever made. Every bump in the road feels like it could be the last.
+The Maltese Falcon|Private detective Sam Spade gets tangled up with liars and killers all hunting a priceless statuette.|Humphrey Bogart's breakthrough and one of the very first film noirs.
+Spotlight|Boston Globe reporters investigate the Catholic Church's cover-up of child abuse by priests.|A quiet, gripping celebration of real journalism that won the Oscar for Best Picture.
+The Wrestler|An ageing, broken-down pro wrestler tries to reconnect with his daughter while his body falls apart.|Mickey Rourke gives the comeback performance of a lifetime.
+Grave of the Fireflies|Two orphaned siblings struggle to survive in Japan during the final months of World War II.|One of the most powerful anti-war films ever made. It is beautiful but heartbreaking, so keep tissues close.
+North by Northwest|An advertising man is mistaken for a spy and chased across America, including the famous crop-duster plane attack.|Hitchcock's most fun adventure, the grandfather of the James Bond films, with Cary Grant at his most charming.
+Psycho|A woman on the run with stolen money checks into the Bates Motel, run by a shy young man and his mother.|The shower scene shocked the world and changed horror films forever.
+Bicycle Thieves|In poor post-war Rome, a father and his young son search the city for the stolen bicycle he needs for his job.|A simple story played by non-actors that defined Italian neorealism and has influenced filmmakers ever since.
+Spider-Man: Into the Spider-Verse|Brooklyn teenager Miles Morales gains spider powers and meets Spider-People from other dimensions.|Its comic-book art style was revolutionary, and it won the Oscar for Best Animated Feature.
+The Wizard of Oz|A tornado carries Dorothy to the magical land of Oz, where she must find the Wizard to get home.|The film switches from black and white to dazzling colour, and generations have grown up with its songs.
+The Father|A man with dementia grows confused as his flat, his daughter and the people around him seem to keep changing.|Anthony Hopkins won the Oscar. It puts you inside his confusion, which is clever and devastating.
+It Happened One Night|A runaway heiress and a broke reporter travel across America together and slowly fall in love.|The original romantic comedy, and the first film to win all five top Oscars.
+Spirited Away|A ten-year-old girl gets trapped in a spirit world bathhouse and must work there to save her parents, who were turned into pigs.|Miyazaki's masterpiece won the Oscar for Animated Feature. It is pure imagination in every frame.
+The Treasure of the Sierra Madre|Three American drifters strike gold in the Mexican mountains, and greed slowly drives them apart.|A classic adventure about greed, with Humphrey Bogart at his most paranoid.
+The 400 Blows|A neglected Paris schoolboy keeps getting into trouble, drifting from home to the streets to a reform school.|Truffaut's first film launched the French New Wave, and its final shot is legendary.
+Zootopia|In a city of animals, a rabbit cop and a sly fox con artist team up to solve a missing-mammal case.|A funny buddy-cop comedy with a clever message about prejudice. It won the Oscar for Animated Feature.
+Double Indemnity|An insurance salesman and a seductive housewife plot to kill her husband for the insurance money.|The definitive film noir: sharp dialogue, a femme fatale and a perfect crime that goes wrong.
+Annie Hall|A neurotic New York comedian looks back at his failed relationship with the free-spirited Annie.|Woody Allen's most loved film reinvented the romantic comedy and won Best Picture.
+Man on Wire|The true story of Philippe Petit, who walked a tightrope between the Twin Towers in 1974.|Told like a heist film, this joyful documentary won the Oscar.
+Wallace & Gromit: Vengeance Most Fowl|Wallace's new robot gnome goes rogue, and the evil penguin Feathers McGraw is behind it.|Aardman's clay animation at its funniest, with jokes packed into every corner of the frame.
+Coco|A boy who dreams of being a musician enters the Land of the Dead during the Day of the Dead to find his ancestor.|A colourful celebration of Mexican culture and family with a famously tearful ending. It won two Oscars.
+The Wild Robot|A robot shipwrecked on a wild island learns to survive and becomes the mother of an orphaned gosling.|Painterly animation and a big emotional story that made it one of the most loved animated films of 2024.
+Inside Out|The emotions inside an 11-year-old girl's head, Joy, Sadness, Anger, Fear and Disgust, struggle when her family moves city.|A brilliant idea that is funny for kids and moving for adults. It won the Oscar for Animated Feature.
+The Sorrow and the Pity|A four-hour documentary about one French town under Nazi occupation, built from interviews with collaborators and resisters.|It shattered France's myth that everyone had been in the Resistance and remains a landmark documentary.
+Shoplifters|A makeshift family living on petty theft in Tokyo takes in a little girl they find out in the cold.|Kore-eda's tender, surprising film won the Palme d'Or at Cannes.
+Kind Hearts and Coronets|A distant heir kills off the eight relatives standing between him and a dukedom, all played by Alec Guinness.|The blackest and most elegant British comedy ever made.
+Tampopo|A truck driver helps a widow turn her struggling noodle shop into the best ramen place in Tokyo.|A funny, sexy "ramen western" all about the pleasure of food. Do not watch it hungry.
+Mission: Impossible - Fallout|Ethan Hunt races to recover stolen plutonium while the CIA watches his every move.|Often called the best action film of its decade, with Tom Cruise doing his own insane stunts.
+Witness for the Prosecution|An old barrister defends a man accused of murdering a rich widow, in a courtroom full of surprises.|An Agatha Christie mystery directed by Billy Wilder, with one of the great twist endings.
+Tokyo Story|An elderly couple travels to Tokyo to visit their grown-up children, who are too busy to make time for them.|A quiet masterpiece about family and ageing that many critics rank among the greatest films ever made.
+Before Sunrise|An American man and a French woman meet on a train and spend one night walking and talking around Vienna.|The most romantic conversation in cinema. It also has two sequels.
+Jaws|A great white shark terrorises a beach town, and the police chief, a scientist and a fisherman go out to hunt it.|The first summer blockbuster, with the most famous two-note score ever written.
+Wolfwalkers|In 1650 Ireland, a young English hunter's daughter befriends a wild girl who turns into a wolf when she sleeps.|Stunning hand-drawn animation from the makers of Song of the Sea.
+Nights of Cabiria|A kind-hearted Roman prostitute keeps hoping for love and a better life despite repeated betrayals.|Giulietta Masina's final smile through tears is one of cinema's most famous endings. It won the Oscar.
+The Good, the Bad and the Ugly|Three gunslingers race to find buried Confederate gold during the American Civil War.|The ultimate spaghetti western, with Ennio Morricone's iconic score and the famous three-way showdown.
+Alien|The crew of a space freighter takes on board a deadly creature that starts hunting them one by one.|Sci-fi meets haunted house. Sigourney Weaver's Ripley became one of film's great heroines.
+Selma|Martin Luther King Jr. leads the dangerous 1965 voting rights marches from Selma to Montgomery, Alabama.|A powerful, focused portrait of the civil rights movement with David Oyelowo as King.
+I'm Still Here|In 1970s Brazil, a mother of five fights for the truth after her husband is taken by the military dictatorship.|A true story with a remarkable lead performance from Fernanda Torres. It won the Oscar for International Feature.
+Metropolis|In a futuristic city split between rich rulers and underground workers, a robot is built to deceive the people.|The first great sci-fi epic. Its robot and city designs still influence films like Star Wars and Blade Runner.
+Are You There God? It's Me, Margaret.|An 11-year-old girl moves to New Jersey and wonders about puberty, friendship and religion.|A warm, funny version of Judy Blume's beloved book that feels honest about growing up.
+A Man Escaped|A French Resistance fighter imprisoned by the Nazis carefully plans his escape, step by step.|Bresson's minimalist prison break is incredibly tense, built from small sounds and gestures.
+Paddington 2|Paddington Bear is framed for stealing a pop-up book and sent to prison, which he soon makes rather nicer.|Pure joy. It was famously one of the best-reviewed films of all time on Rotten Tomatoes, with Hugh Grant stealing the show.
+All About My Mother|After her teenage son dies, a nurse goes to Barcelona to find his father and meets a colourful group of women.|Almodóvar's warm, emotional celebration of women won the Oscar for Foreign Language Film.
+Fanny and Alexander|Two children in a happy, theatrical Swedish family must survive life with their harsh new stepfather, a bishop.|Bergman's warmest and grandest film, which won four Oscars.
+The Last Picture Show|Teenagers come of age in a dying small Texas town in the early 1950s.|A beautifully sad black-and-white drama about the end of an era, with an excellent young cast.
+Pather Panchali|A poor family struggles to survive in a Bengali village, seen through the eyes of the young boy Apu.|The film that put Indian cinema on the world map, and the first part of the Apu trilogy.
+Stalker|A guide leads a writer and a professor into "the Zone", a forbidden area where a room can grant your deepest wish.|A hypnotic, mysterious journey that is unlike any other sci-fi film. It is slow but unforgettable.
+A Hard Day's Night|A comic "day in the life" of the Beatles, running from screaming fans on the way to a TV show.|It invented the music video style and captures Beatlemania at its peak.
+Minding the Gap|A young filmmaker follows his skateboarding friends in Rockford, Illinois, as they grow up and face hard truths.|What starts as a skate video becomes a powerful look at family and violence. It was Oscar-nominated.
+Laura|A detective investigating the murder of a beautiful woman falls in love with her portrait.|A stylish noir with a famous twist halfway through and a haunting theme song.
+Let the Right One In|A bullied 12-year-old boy in snowy 1980s Sweden befriends the strange girl next door, who turns out to be a vampire.|A unique mix of horror and a tender first-love story.
+No Other Land|A Palestinian activist and an Israeli journalist document the destruction of villages in Masafer Yatta in the West Bank.|Made by a Palestinian–Israeli team, it won the Oscar for Best Documentary.
+Crip Camp|A summer camp for disabled teenagers in the 1970s sparks a movement for disability rights in America.|Joyful and inspiring. It was produced by Barack and Michelle Obama's company and nominated for an Oscar.
+The Best Years of Our Lives|Three servicemen come home after World War II and struggle to fit back into normal life.|A deeply moving film about returning veterans that won seven Oscars.
+All Quiet on the Western Front|Young German students rush to enlist in World War I and discover its horrors in the trenches.|One of the first great anti-war films, and an early Best Picture winner.
+The Shop Around the Corner|Two bickering co-workers in a Budapest shop don't realise they are falling in love as anonymous pen pals.|The sweet original of You've Got Mail, with James Stewart.
+Rome, Open City|Romans resist the Nazi occupation in the final months of the war, in a film shot just after the liberation.|Made in the ruins of the real city, it began Italian neorealism.
+Ikiru|A dull Tokyo bureaucrat learns he has cancer and searches for a way to give his life meaning.|Kurosawa's most humane film. Its swing scene is one of cinema's most moving moments.
+His Girl Friday|A newspaper editor tries to win back his ex-wife, his best reporter, before she remarries.|The fastest-talking comedy ever made, with Cary Grant and Rosalind Russell.
+Knives Out|A famous mystery writer dies the night of his 85th birthday, and a detective investigates his scheming family.|A fresh, very funny whodunit with Daniel Craig as the detective Benoit Blanc.
+The Gold Rush|The Little Tramp heads to the Klondike to seek his fortune and survives starvation, a cabin on a cliff and love.|Home of Chaplin's famous boiled-shoe dinner and the dancing bread rolls.
+Short Term 12|A young supervisor at a foster care home helps troubled teens while hiding her own past.|A small, honest film that launched Brie Larson's career.
+Anatomy of a Murder|A small-town lawyer defends an army officer who killed a man he says assaulted his wife.|One of the most realistic courtroom dramas, with a Duke Ellington jazz score.
+Ghostlight|A construction worker grieving a family tragedy joins a local amateur production of Romeo and Juliet.|A tender indie film starring a real-life family, all about how art helps people heal.
+Apollo 11|The 1969 Moon landing mission told only through newly found footage, with no narration or interviews.|It looks so sharp it feels like it was filmed yesterday. It is a gripping way to relive history.
+Super/Man: The Christopher Reeve Story|The life of the actor who played Superman and became a champion for disability rights after his accident.|A moving documentary, full of home movies and love from his children.
+Your Name|A city boy and a country girl in Japan mysteriously start swapping bodies, and then the connection breaks.|A gorgeous anime romance that became a worldwide hit.
+They Shall Not Grow Old|Peter Jackson restores and colourises World War I footage, narrated by soldiers who were there.|It turns jerky old film into something shockingly alive and human.
+La Strada|A simple-hearted young woman is sold to a brutish travelling strongman and tours Italy with him.|Fellini's poignant fable won the first Oscar for Best Foreign Language Film.
+The Holdovers|A grumpy teacher, a troubled student and a grieving cook are stuck together at a boarding school over Christmas 1970.|Funny and touching. It is already treated as a new holiday classic, and Da'Vine Joy Randolph won the Oscar.
+Won't You Be My Neighbor?|A documentary about Fred Rogers, the gentle host of the American children's show Mister Rogers' Neighborhood.|A heart-warming reminder of what kindness looks like.
+The Lord of the Rings: The Two Towers|The Fellowship is split: Frodo and Sam head for Mordor while their friends fight at Helm's Deep.|The battle of Helm's Deep is one of the greatest action sequences ever filmed.
+The Terminator|A cyborg assassin is sent back in time to kill the woman whose son will save humanity.|A lean, relentless sci-fi thriller that made Schwarzenegger and James Cameron stars.
+Sanjuro|A scruffy, cynical samurai helps nine naive young warriors expose corruption in their clan.|Kurosawa's sequel to Yojimbo is a sharp action-comedy.
+Rebecca|A shy young bride moves into her husband's grand estate, haunted by the memory of his glamorous first wife.|Hitchcock's only Best Picture winner, with the creepiest housekeeper in film.
+Inside Job|How Wall Street's greed caused the 2008 financial crisis, and how nobody was punished.|It explains a complicated crisis clearly, and it makes you angry. It won the Oscar.
+Night and Fog|A short documentary that revisits the empty Nazi concentration camps, ten years after the war.|Only half an hour long, and one of the most important films about the Holocaust.
+The Seed of the Sacred Fig|During Iran's 2022 protests, a newly promoted judge's gun goes missing and he turns his suspicion on his own family.|Made in secret by a director who then had to flee Iran. It is gripping and brave.
+Shadow of a Doubt|A teenage girl begins to suspect that her charming favourite uncle is a wanted murderer.|Hitchcock said this was his own favourite of his films.
+Goldfinger|James Bond takes on a gold-obsessed villain planning to raid Fort Knox.|The Bond film that set the formula: gadgets, the Aston Martin and "No, Mr Bond, I expect you to die."
+Murderball|The tough, competitive world of wheelchair rugby players on their way to the Paralympics.|Funny, raw and inspiring. It is a sports film unlike any other.
+High and Low|A wealthy executive must decide whether to pay a huge ransom when kidnappers take his chauffeur's son by mistake.|Half tense moral drama, half police procedural, and one of Kurosawa's best.
+Woman in the Dunes|An entomologist is trapped by villagers at the bottom of a sand pit with a woman who lives there.|A strange, hypnotic and sensual film about freedom.
+The Lady Eve|A con-woman sets out to fleece a naive millionaire, then falls in love with him.|Barbara Stanwyck is dazzling in one of the funniest screwball comedies.
+The Last Waltz|The Band's farewell concert in 1976, with guests like Bob Dylan, Joni Mitchell and Neil Young.|Directed by Martin Scorsese, it is one of the great rock concert films.
+Ali: Fear Eats the Soul|An older German cleaning woman and a young Moroccan immigrant fall in love, to the horror of everyone around them.|A simple, moving love story about racism that is just as relevant today.
+Ugetsu|Two peasants chase wealth and glory during a civil war in 16th-century Japan, with ghostly consequences.|A haunting ghost story with some of the most beautiful images in Japanese cinema.
+Get Out|A young Black man visits his white girlfriend's family for the weekend and discovers something very wrong.|A horror film and social satire that won Jordan Peele the Oscar for Original Screenplay.
+Army of Shadows|A small group of French Resistance fighters live in constant danger and make terrible choices.|Cold, tense and very realistic. It was only released in America in 2006 and was a revelation.
+Portrait of a Lady on Fire|In 18th-century France, a painter is hired to secretly paint a young woman's wedding portrait, and they fall in love.|One of the most beautiful romances in recent cinema, with an unforgettable final scene.
+The Big Sick|A Pakistani-American comedian falls for a woman who then falls into a coma, and he gets to know her parents.|A true story, written by the couple who lived it. It is funny and very sweet.
+The Adventures of Robin Hood|Robin Hood and his Merry Men rob from the rich to save England from the wicked Prince John.|Errol Flynn swashbuckles in glorious early Technicolor.
+Anvil! The Story of Anvil|A Canadian heavy metal band that nearly made it in the 1980s keeps trying for one more shot at fame.|Like a real-life Spinal Tap, but also a touching story about friendship and never giving up.
+Good Will Hunting|A janitor at MIT is a hidden maths genius, and a therapist tries to help him face his past.|Matt Damon and Ben Affleck won the Oscar for the script, and Robin Williams won for acting.
+Maiden|Tracy Edwards leads the first all-female crew in the gruelling Whitbread Round the World yacht race in 1989.|A thrilling and inspiring true underdog story.
+I Am Cuba|Four stories about Cuba before and during the revolution, filmed with jaw-dropping camera movements.|Its long, flying camera shots still amaze filmmakers today.
+The Passion of Joan of Arc|The trial and execution of Joan of Arc, told almost entirely in intense close-ups.|Renée Falconetti's face gives one of the greatest performances ever recorded on film.
+Argo|A CIA agent rescues six Americans from Iran in 1980 by pretending they are a Canadian film crew.|A true, nail-biting story that won the Oscar for Best Picture.
+Crouching Tiger, Hidden Dragon|Warriors in ancient China hunt a stolen legendary sword, leading to love, betrayal and flying sword fights.|Its graceful martial arts introduced wuxia to the world and won four Oscars.
+The Silence of the Lambs|A young FBI trainee asks the imprisoned cannibal Hannibal Lecter to help her catch a serial killer.|One of only three films to win all five top Oscars.
+Goodfellas|The true story of Henry Hill's rise and fall in the Mafia, from teenage errand boy to informant.|Scorsese's energetic gangster classic, full of famous scenes and music.
+Collective|Journalists investigate a deadly Bucharest nightclub fire and uncover huge corruption in Romania's health system.|It plays like a political thriller, and it was nominated for two Oscars.
+Safety Last!|A young man pretends to be a big success in the city and ends up having to climb the outside of a skyscraper.|Harold Lloyd hanging from the clock is one of the most famous images in film.
+Toy Story 4|Woody and the gang meet Forky, a toy made from a spork, and Woody reunites with his old love Bo Peep.|A fitting final chapter for Woody. It won the Oscar for Animated Feature.
+Mr. Smith Goes to Washington|A naive young senator fights corruption in Washington with an exhausting filibuster.|James Stewart's passionate speech is the ultimate celebration of democracy.
+The Pianist|A Jewish pianist struggles to survive the destruction of the Warsaw ghetto during World War II.|A true story that won Adrien Brody the Oscar, along with Best Director.
+My Life as a Zucchini|After his mother's death, a 9-year-old boy goes to a foster home and finds new friends.|A short, gentle stop-motion film that is touching and honest about difficult things.
+The Ascent|Two Soviet partisans search for food in the snowy Belarusian winter and are captured by the Nazis.|A stark, spiritual war film that won the top prize at Berlin.
+Mad Max: Fury Road|In a desert wasteland, Furiosa and Max flee a warlord in a giant war truck.|Basically one long, breathtaking chase. It won six Oscars.
+Faces Places|Director Agnès Varda, 88, and young artist JR travel through France making giant portraits of ordinary people.|A warm, playful documentary about friendship and art.
+Minari|A Korean family moves to rural Arkansas in the 1980s to start a farm, and the grandmother comes to live with them.|A gentle American dream story. Youn Yuh-jung won the Oscar as the grandmother.
+BlackBerry|The rise and fall of the company that made the BlackBerry, the world's first smartphone.|A fast, funny and surprisingly sad business story.
+The Lavender Hill Mob|A timid bank clerk and a souvenir maker plot to steal a fortune in gold bullion.|A classic Ealing comedy with Alec Guinness and an early Audrey Hepburn cameo.
+Das Boot|The crew of a German U-boat in World War II face long, tense battles in the Atlantic.|The most claustrophobic war film ever made. You feel every depth charge.
+Once|A Dublin street musician and a Czech immigrant write and record songs together over one week.|A low-budget musical with real heart. Its song "Falling Slowly" won the Oscar.
+The Dark Knight|Batman faces the Joker, who wants to plunge Gotham City into chaos.|Heath Ledger's Joker won an Oscar. It is the superhero film that critics took seriously.
+Ivan's Childhood|A 12-year-old boy whose family was killed works as a scout for the Soviet army in World War II.|Tarkovsky's first film is poetic, dreamlike and devastating.
+Rashomon|A crime in a forest is told four times by four witnesses, and each version contradicts the others.|It introduced Japanese cinema to the West and gave its name to the "Rashomon effect".
+Kes|A neglected boy in a Yorkshire mining town trains a young kestrel hawk.|One of the best British films ever. It is honest, funny and heartbreaking.
+Wadjda|A 10-year-old girl in Riyadh enters a Quran competition to win money for a bicycle.|The first feature filmed entirely in Saudi Arabia, made by a female director.
+Beauty and the Beast|Belle, a bookish young woman, becomes the prisoner of a cursed Beast in his enchanted castle.|The first animated film nominated for Best Picture, with unforgettable songs.
+Top Hat|A dancer falls for a woman who mistakes him for her friend's husband.|Fred Astaire and Ginger Rogers' best film, with the song "Cheek to Cheek".
+Mission: Impossible - Dead Reckoning Part One|Ethan Hunt chases a key that controls a rogue artificial intelligence.|Thrilling stunts, including Tom Cruise riding a motorbike off a cliff.
+Sansho the Bailiff|In medieval Japan, a governor's children are kidnapped and sold into slavery.|One of the most beautiful and emotional films ever made.
+Marcel the Shell with Shoes On|A tiny talking seashell searches for his lost family with the help of a filmmaker.|A charming, funny and gentle little film that was nominated for an Oscar.
+Spider-Man: Across the Spider-Verse|Miles Morales travels across the multiverse and clashes with a society of Spider-People.|Even more visually stunning than the first film.
+When We Were Kings|Muhammad Ali takes on George Foreman in the "Rumble in the Jungle" in Zaire in 1974.|The Oscar-winning documentary about one of the most famous boxing matches ever.
+Life Itself|A documentary about the life and illness of Roger Ebert, America's most famous film critic.|Moving and inspiring, about a man who loved movies and life.
+The Bridge on the River Kwai|British prisoners of war are forced by the Japanese to build a railway bridge in Burma.|A David Lean epic that won seven Oscars, including Best Picture.
+Woodstock|The legendary 1969 music festival, with Jimi Hendrix, Janis Joplin, The Who and half a million fans.|The defining music festival film, and an Oscar winner.
+Winter Soldier|American veterans testify about war crimes they saw and committed in Vietnam.|A raw and powerful documentary that was hidden for decades.
+Harry Potter and the Deathly Hallows: Part 2|Harry, Ron and Hermione face Voldemort in the final battle at Hogwarts.|A satisfying finale to the biggest film series of its time.
+Waltz with Bashir|An Israeli filmmaker tries to recover his lost memories of the 1982 Lebanon war.|An animated documentary that is haunting and unforgettable.
+Raiders of the Lost Ark|Archaeologist Indiana Jones races the Nazis to find the Ark of the Covenant.|The perfect adventure movie, from the rolling boulder to the melting faces.
+Through a Glass Darkly|A young woman recovering from mental illness spends a summer on an island with her family.|A dark, intense drama that won the Oscar for Foreign Language Film.
+Hamilton|A filmed performance of the Broadway musical about America's founding father Alexander Hamilton.|The hip-hop musical phenomenon, with the original cast.
+Honeyland|A woman in a remote North Macedonian village keeps wild bees in harmony with nature, until new neighbours arrive.|Beautiful and moving, it was nominated for two Oscars.
+The Red Shoes|A young ballerina is torn between her love for a composer and her devotion to dance.|Glorious Technicolor and a famous 17-minute ballet sequence.
+The Promised Land|In 18th-century Denmark, a soldier tries to farm a wild heath, battling a cruel landowner.|Mads Mikkelsen leads a gripping historical epic.
+Corpus Christi|A young offender pretends to be a priest in a small Polish town.|A gripping, surprising drama that was nominated for the Oscar.
+Children of Paradise|In 1830s Paris, four men love the same beautiful actress.|Often called France's greatest film, and it was made during the Nazi occupation.
+The King of Kong: A Fistful of Quarters|Two men compete for the world record in the arcade game Donkey Kong.|Hilarious and gripping, the ultimate underdog documentary.
+The Fog of War|Robert McNamara, US Secretary of Defense during the Vietnam War, reflects on war and his mistakes.|A fascinating, Oscar-winning documentary by Errol Morris.
+Blackfish|The story of Tilikum, a killer whale at SeaWorld, and the dangers of keeping orcas in captivity.|This documentary changed the way people think about marine parks.
+Harlan County, U.S.A.|Coal miners in Kentucky strike for better working conditions.|A powerful Oscar-winning documentary about workers' rights.
+Sound of Metal|A heavy metal drummer begins to lose his hearing and must learn to live with deafness.|Riz Ahmed gives an amazing performance, and the sound design puts you in his ears.
+Flow|A cat must survive a great flood with a group of other animals on a boat.|A wordless animated wonder that won the Oscar for Animated Feature.
+The Rescue|The incredible true story of the rescue of a boys' football team trapped in a flooded cave in Thailand.|Tense and moving, from the makers of Free Solo.
+Hunt for the Wilderpeople|A troubled boy and his grumpy foster uncle go on the run in the New Zealand bush.|Taika Waititi's funny and heartwarming adventure.
+Flee|An Afghan refugee tells the story of his escape from Afghanistan and his life as a gay man.|An animated documentary nominated for three Oscars.
+Hoop Dreams|Two Chicago teenagers dream of becoming professional basketball players.|Filmed over five years, one of the greatest documentaries ever made.
+Tower|The 1966 University of Texas tower shooting, told through animation and real footage.|A gripping and moving documentary about heroism.
+Capturing the Friedmans|A family is torn apart when the father and son are accused of child abuse.|A disturbing and fascinating documentary that leaves you unsure what to believe.
+Mirror|A dying man remembers his childhood, his mother and Russia's history in dreamlike fragments.|Tarkovsky's most personal film, and a poetic puzzle.
+Meet Me in St. Louis|A family in 1903 St. Louis faces a year of change, including the possibility of moving to New York.|Judy Garland sings "Have Yourself a Merry Little Christmas".
+Mr. Death|The story of Fred Leuchter, an execution equipment designer who became a Holocaust denier.|A strange and fascinating documentary by Errol Morris.
+Ordet|A Danish farming family is torn apart by religious differences.|A powerful drama with an unforgettable ending.
+The Conformist|An Italian man joins the Fascist secret police and is sent to Paris to kill his old teacher.|One of the most beautiful films ever shot, with stunning colours and design.
+Strangers on a Train|Two strangers meet on a train and joke about swapping murders, but one of them is serious.|Classic Hitchcock suspense, with a famous merry-go-round climax.
+Free Solo|Climber Alex Honnold attempts to climb El Capitan without ropes.|Terrifying and breathtaking, it won the Oscar for Best Documentary.
+Ran|An aging warlord divides his kingdom among his three sons, with tragic consequences.|Kurosawa's epic version of King Lear, with stunning colours and battles.
+Sing Sing|A man in prison finds purpose in a theatre group.|A moving true story with a cast of former inmates. It was nominated for three Oscars.
+Sunrise|A farmer is tempted by a woman from the city to murder his wife.|A silent masterpiece that won the very first Oscar for unique and artistic production.
+76 Days|Life in Wuhan hospitals during the first 76 days of the Covid-19 lockdown.|A raw and powerful documentary.
+Aladdin|A street boy finds a magic lamp with a genie who can grant him three wishes.|Robin Williams' genie makes it one of Disney's funniest films.
+The Social Network|The story of how Mark Zuckerberg created Facebook and the lawsuits that followed.|Sharp dialogue by Aaron Sorkin, and it won three Oscars.
+In the Heat of the Night|A Black detective from Philadelphia helps a racist sheriff solve a murder in Mississippi.|A gripping thriller about racism that won the Oscar for Best Picture.
+Eighth Grade|A shy 13-year-old girl survives her last week of middle school.|Funny, painfully real, and sweet, by comedian Bo Burnham.
+Late Spring|A widowed father wants his daughter to marry, but she is happy to stay with him.|A gentle masterpiece by Ozu.
+Paths of Glory|A French officer defends three soldiers accused of cowardice in World War I.|A powerful anti-war film by Stanley Kubrick.
+Persepolis|A girl grows up in Iran during the Islamic Revolution.|A beautiful black-and-white animated film based on Marjane Satrapi's graphic novel.
+Sullivan's Travels|A Hollywood director disguises himself as a hobo to learn about suffering.|A smart comedy about the value of laughter.
+For Sama|A young mother films her life in Aleppo during the Syrian war.|A heartbreaking and powerful documentary, nominated for an Oscar.
+Hell or High Water|Two brothers rob banks to save their family's ranch in Texas.|A tense, modern western with great performances.
+Saving Private Ryan|A group of soldiers search for a paratrooper whose brothers have been killed in action.|The D-Day landing scene is one of the most realistic war scenes ever filmed.
+Monsters, Inc.|Monsters who scare children for energy discover that a little girl has entered their world.|A funny and sweet Pixar classic.
+Angels with Dirty Faces|A gangster and a priest who grew up together take different paths in life.|James Cagney gives one of his best performances.
+The Quiet Girl|A neglected girl is sent to live with relatives for the summer in 1980s Ireland.|A gentle and moving film, nominated for the Oscar.
+The Cameraman|Buster Keaton plays a would-be newsreel cameraman trying to win a girl's heart.|One of Keaton's funniest films.
+Sweet Smell of Success|A desperate press agent does the dirty work of a powerful newspaper columnist.|Sharp dialogue and stunning black-and-white photography of New York.
+12 Years a Slave|A free Black man is kidnapped and sold into slavery in the 1840s.|A powerful true story that won the Oscar for Best Picture.
+King Kong|A film crew travels to a mysterious island and captures a giant ape.|The original monster movie, with groundbreaking special effects.
+L'Atalante|A newly married couple live on a barge with an eccentric old sailor.|A poetic and beautiful love story.
+Day of Wrath|In 17th-century Denmark, a young woman married to an older pastor falls in love with his son.|A haunting film about witch hunts and desire.
+Captain Blood|An Irish doctor is sold into slavery and becomes a pirate.|Errol Flynn's first great swashbuckler.
+Quai des Orfèvres|A singer's husband is accused of murder in Paris.|A clever and entertaining crime film by Henri-Georges Clouzot.
+Pan's Labyrinth|In 1944 Spain, a young girl escapes into a dark fairy-tale world.|A beautiful and dark fantasy that won three Oscars.
+A Fistful of Dollars|A mysterious stranger plays two rival gangs against each other in a Mexican town.|The film that made Clint Eastwood a star and created the spaghetti western.
+The Iron Giant|A boy befriends a giant robot from outer space during the Cold War.|A moving and funny animated classic.
+Dog Day Afternoon|A bank robbery in Brooklyn turns into a media circus.|Al Pacino gives one of his best performances in this true story.
+The Grapes of Wrath|A poor farming family travels to California during the Great Depression.|A powerful adaptation of John Steinbeck's novel.
+The Endless Summer|Two surfers travel around the world in search of the perfect wave.|The classic surf documentary.
+Lady Bird|A teenage girl in Sacramento wants to escape her hometown and her difficult relationship with her mother.|Greta Gerwig's funny and touching coming-of-age story.
+Halloween|A masked killer escapes from a mental hospital and returns to his hometown on Halloween night.|The classic slasher film, with a famous theme.
+Unforgiven|An aging former outlaw takes one last job.|Clint Eastwood's dark western won four Oscars, including Best Picture.
+Brooklyn|A young Irish woman moves to New York in the 1950s and falls in love.|A beautiful and moving romance.
+Catch Me If You Can|A young con man poses as a pilot, a doctor and a lawyer while an FBI agent chases him.|A fun true story with Leonardo DiCaprio and Tom Hanks.
+I Vitelloni|Five young men in a small Italian seaside town waste their lives.|Fellini's funny and touching portrait of youth.
+I Am Not Your Negro|James Baldwin's writings about race in America, narrated by Samuel L. Jackson.|A powerful and urgent documentary.
+Memento|A man with short-term memory loss tries to find his wife's killer.|A clever puzzle film told backwards by Christopher Nolan.
+The Insider|A tobacco company scientist decides to blow the whistle on his former employer.|A gripping true story with Russell Crowe and Al Pacino.
+Monster|A mother suspects her son's teacher is mistreating him.|A clever and moving film by Kore-eda that changes as you learn more.
+The Thin Man|A retired detective and his wife solve a murder while drinking cocktails.|A witty and fun detective comedy.
+Love and Death|Woody Allen parodies Russian literature during the Napoleonic wars.|One of Allen's funniest films.
+La Haine|Three young men from the Paris suburbs spend a day after a riot.|A powerful and stylish film about anger and police violence.
+Forbidden Games|A young orphan girl and a farm boy build a secret animal cemetery during World War II.|A moving and heartbreaking film that won the Oscar.
+The Lost Weekend|A writer goes on a desperate drinking binge.|A groundbreaking film about alcoholism that won the Oscar for Best Picture.
+The Killers|An insurance investigator looks into the murder of a former boxer.|A classic film noir.
+Star Trek|Young James T. Kirk and Spock meet and battle a villain from the future.|A fun reboot of the classic series.
+The Fallen Idol|A young boy idolizes the butler of an embassy, who becomes suspected of murder.|A tense thriller by Carol Reed.
+Jalsaghar (The Music Room)|A proud aristocrat spends his fortune on music concerts in his palace.|A beautiful and sad film by Satyajit Ray.
+Black Narcissus|A group of nuns set up a school in the Himalayas.|Stunning colour photography and design.
+Ratatouille|A rat who dreams of becoming a chef teams up with a young man in Paris.|A delicious Pixar film that won the Oscar.
+Maria Full of Grace|A pregnant Colombian teenager becomes a drug mule.|A gripping and moving film.
+Life of Brian|A man born next door to Jesus is mistaken for the Messiah.|Monty Python's funniest film.
+Holiday|A man falls in love with a rich woman but prefers her eccentric sister.|A charming comedy with Cary Grant and Katharine Hepburn.
+Guillermo del Toro's Pinocchio|A wooden boy comes to life in fascist Italy.|A dark and beautiful stop-motion film that won the Oscar.
+Whiplash|A young drummer is pushed to his limits by an abusive teacher.|An intense and thrilling film that won three Oscars.
+Battleship Potemkin|Sailors mutiny against their officers on a Russian battleship in 1905.|The famous Odessa steps scene changed film editing.
+Make Way for Tomorrow|An elderly couple lose their home and must live apart with their children.|A heartbreaking film that Orson Welles said could make a stone cry.
+Quiz Show|A TV quiz show in the 1950s is revealed to be rigged.|A smart true story directed by Robert Redford.
+Salesman|Four Bible salesmen go door to door in America.|A classic documentary that feels like a novel.
+Spider-Man: No Way Home|Peter Parker asks Doctor Strange to make the world forget he is Spider-Man, but the spell goes wrong.|A crowd-pleasing celebration of all the Spider-Man films.
+WALL-E|A lonely robot cleaning up Earth falls in love with another robot.|A beautiful Pixar film with almost no dialogue for the first half.
+The Princess Bride|A farm boy rescues his true love from a wicked prince.|A funny and romantic fairy tale full of quotable lines.
+The Farewell|A Chinese-American family hides a grandmother's terminal illness from her.|A funny and moving film based on a true story.
+Simon of the Desert|A hermit lives on top of a pillar in the desert and is tempted by the devil.|A short and funny satire by Luis Buñuel.
+Grand Illusion|French prisoners of war plan to escape from a German camp in World War I.|A humane and moving anti-war film.
+Suzume|A girl travels across Japan to close doors that cause earthquakes.|A beautiful anime adventure by Makoto Shinkai.
+Au Hasard Balthazar|The life of a donkey and the people who own him.|A moving and spiritual film by Robert Bresson.
+Umberto D.|An elderly pensioner and his dog struggle to survive in Rome.|A heartbreaking neorealist film.
+A Night to Remember|The sinking of the Titanic.|A realistic and moving account of the disaster.
+The Handmaiden|A con man and a pickpocket plot to steal a Japanese heiress's fortune in 1930s Korea.|A twisty and stylish thriller by Park Chan-wook.
+The Band's Visit|An Egyptian police band gets lost in a small Israeli town.|A gentle and funny film about human connection.
+The Mitchells vs. the Machines|A family road trip is interrupted by a robot uprising.|A hilarious and colourful animated film.
+Touch of Evil|A Mexican narcotics officer investigates a car bombing on the US-Mexico border.|Orson Welles' famous opening shot is one of the greatest in film.
+The Empire Strikes Back|The Rebels are on the run from the Empire, and Luke trains to become a Jedi.|Many think it is the best Star Wars film, with a famous twist.
+Stray Dog|A young detective's gun is stolen and he searches for it in post-war Tokyo.|A tense crime film by Kurosawa.
+Once Upon a Time in the West|A mysterious man with a harmonica seeks revenge in the Wild West.|Sergio Leone's epic western, with an iconic score by Ennio Morricone.
+The Discreet Charm of the Bourgeoisie|A group of wealthy friends try to have dinner together but are always interrupted.|A surreal comedy by Luis Buñuel that won the Oscar.
+BPM (Beats per Minute)|AIDS activists in 1990s Paris fight for action.|A powerful and moving film.
+The King's Speech|King George VI works with a speech therapist to overcome his stutter.|A crowd-pleasing film that won four Oscars, including Best Picture.
+Brazil|A clerk in a bureaucratic future society dreams of escape.|A wild and imaginative satire by Terry Gilliam.
+Local Hero|An American oil executive is sent to buy a Scottish village.|A charming and gentle comedy.
+Le Cercle Rouge|A thief, an escaped prisoner and an ex-cop plan a jewel heist.|A cool and stylish crime film.
+I Was Born, But...|Two young boys are ashamed when they see their father bowing to his boss.|A charming silent comedy by Ozu.
+Pulp Fiction|The lives of two hitmen, a boxer and a gangster's wife intertwine in Los Angeles.|Tarantino's stylish and influential crime film.
+The French Connection|Two New York detectives try to stop a huge drug shipment.|Famous for its car chase, it won the Oscar for Best Picture.
+Robot Dreams|A dog and a robot become best friends in 1980s New York.|A sweet and moving animated film with no dialogue.
+Aliens|Ripley returns to the alien planet with a team of marines.|An action-packed sequel by James Cameron.
+Yojimbo|A samurai plays two rival gangs against each other in a small town.|A fun and stylish film by Kurosawa.
+Playtime|Monsieur Hulot wanders through a modern Paris of glass and steel.|A visually amazing comedy with jokes in every corner.
+My Left Foot|The true story of Christy Brown, an Irish artist with cerebral palsy who paints with his left foot.|Daniel Day-Lewis won the Oscar.
+8½|A famous film director struggles to make his next film.|Fellini's dreamlike masterpiece about creativity.
+Sling Blade|A man with a mental disability is released from a hospital and befriends a boy.|A moving film by Billy Bob Thornton.
+God's Own Country|A young farmer in Yorkshire falls in love with a Romanian migrant worker.|A tender and beautiful love story.
+Eternal Sunshine of the Spotless Mind|A man has his memories of his ex-girlfriend erased.|A clever and romantic film with Jim Carrey and Kate Winslet.
+Dolemite Is My Name|Rudy Ray Moore makes a blaxploitation film in the 1970s.|Eddie Murphy is hilarious in this true story.
+The Ladykillers|A gang of crooks rent a room from an old lady.|A classic Ealing comedy.
+Leave No Trace|A father and daughter live off the grid in a forest in Oregon.|A quiet and moving film.
+One Flew Over the Cuckoo's Nest|A rebel is sent to a mental hospital and clashes with the strict Nurse Ratched.|Jack Nicholson stars in one of the few films to win all five top Oscars.
+Jeanne Dielman, 23 quai du Commerce, 1080 Bruxelles|Three days in the precise daily routine of a widowed mother in Brussels, until small things start to go wrong.|Voted the greatest film of all time in the 2022 Sight and Sound critics' poll. It is a radical, slow film about women's unseen work.
+Vertigo|A detective with a fear of heights is hired to follow a woman who seems possessed by the past, and becomes obsessed with her.|Hitchcock's most personal film. It topped the Sight and Sound poll in 2012, and is number 2 now.
+In the Mood for Love|In 1960s Hong Kong, two neighbours discover their spouses are having an affair and grow close themselves.|The most stylish love story ever filmed: gorgeous dresses, music and slow-motion longing.
+2001: A Space Odyssey|From the dawn of humanity to a space mission to Jupiter, where the computer HAL begins to act strangely.|Kubrick's visionary epic redefined what sci-fi and film could look like.
+Beau Travail|A French Foreign Legion officer in Djibouti becomes jealous of a popular young recruit.|A hypnotic, physical film with one of the greatest final dance scenes ever.
+Mulholland Drive|An aspiring actress in Los Angeles helps a woman with amnesia, and reality starts to slip.|David Lynch's dreamlike mystery is often voted the best film of the 21st century.
+Man with a Movie Camera|A day in the life of Soviet cities, filmed with every camera trick imaginable and no story or actors.|An experimental silent documentary that showed what cinema alone could do.
+The Rules of the Game|At a weekend party at a French country house, masters and servants chase love and chaos.|A sharp comedy about the French upper class that was banned on release and is now seen as a masterpiece.
+Cléo from 5 to 7|A young singer wanders through Paris for two hours while waiting for the results of a cancer test.|Agnès Varda's real-time portrait of a woman is a key film of the French New Wave.
+The Searchers|A Civil War veteran spends years searching for his niece, who was kidnapped by Comanches.|John Ford's greatest western, with John Wayne's darkest performance.
+Meshes of the Afternoon|A woman falls asleep and enters a repeating dream full of symbols and strange figures.|A 14-minute experimental short that influenced David Lynch and countless music videos.
+Close-Up|The true story of a man who pretended to be a famous Iranian film director, re-enacted by the real people involved.|Kiarostami blurs documentary and fiction in a way that is unique and deeply moving.
+Persona|A nurse looks after a famous actress who has suddenly stopped speaking, and their identities seem to merge.|Bergman's daring, mysterious film has been endlessly analysed and imitated.
+Apocalypse Now|An American officer travels up a river into Cambodia during the Vietnam War to kill a renegade colonel.|A huge, wild war epic with legendary scenes and an infamously chaotic production.
+Do the Right Thing|On the hottest day of the summer, racial tensions boil over on one Brooklyn street.|Spike Lee's vibrant, angry and funny film still feels urgent.
+The Night of the Hunter|A sinister preacher chases two children down a river to steal their father's hidden money.|A dark fairy tale with Robert Mitchum's iconic "love" and "hate" tattooed knuckles.
+Shoah|A nine-and-a-half-hour documentary in which survivors, witnesses and perpetrators recount the Holocaust.|Made only of testimony, with no archive footage. Many see it as the most important film about the Holocaust.
+Daisies|Two young women named Marie decide that since the world is spoiled, they will be spoiled too.|A wild, colourful, anarchic Czech comedy that was banned by the government.
+Taxi Driver|A lonely, unstable Vietnam veteran drives a night taxi in New York and spirals towards violence.|Scorsese and De Niro's classic, with the famous "You talkin' to me?" scene.
+City Lights|The Little Tramp falls in love with a blind flower girl and tries to raise money for her eye operation.|Chaplin's silent masterpiece has one of the most moving final scenes in cinema.
+Breathless|A small-time crook on the run in Paris hangs out with an American girl selling newspapers.|Godard's first film broke all the rules and launched the French New Wave.
+Some Like It Hot|Two musicians who witnessed a gangland killing disguise themselves as women in an all-female band.|Often called the funniest film ever made, with Marilyn Monroe.
+Killer of Sheep|Life in the Watts neighbourhood of Los Angeles, seen through a slaughterhouse worker and his family.|A poetic, low-budget portrait of Black working-class life that is now seen as a landmark.
+Barry Lyndon|An Irish rogue schemes his way into 18th-century English high society.|Kubrick shot some scenes by candlelight only. Every frame looks like a painting.
+Wanda|A woman who has left her family drifts aimlessly and gets involved with a small-time crook.|Barbara Loden's only film is a raw, overlooked portrait of a woman with nowhere to go.
+The Piano|A mute Scottish woman and her daughter arrive in colonial New Zealand with her beloved piano.|Jane Campion became the first woman to win the Palme d'Or, and the film won three Oscars.
+News from Home|Long shots of 1970s New York, while Akerman reads letters her mother sent her from Belgium.|A quiet, meditative film about distance and family.
+The Apartment|An office worker lends his apartment to his bosses for their affairs, and falls for the elevator girl.|A smart, sweet and sad romantic comedy that won the Oscar for Best Picture.
+Sherlock Jr.|A cinema projectionist dreams he climbs into the film he is showing and becomes a great detective.|Only 45 minutes long, with special effects and stunts that still astonish.
+Contempt|A screenwriter's marriage falls apart while he works on a film version of The Odyssey in Italy.|Godard's beautiful widescreen film stars Brigitte Bardot.
+Blade Runner|In a rainy future Los Angeles, a detective hunts down human-like androids called replicants.|Its look has influenced almost every sci-fi film since.
+Sans Soleil|A traveller's letters and images from Japan, Africa and elsewhere reflect on memory and time.|A unique essay film that is endlessly quoted by filmmakers.
+Daughters of the Dust|In 1902, three generations of Gullah women on an island off Georgia prepare to move north.|The first film by an African American woman to get a general release in the US. It inspired Beyoncé's Lemonade.
+La Dolce Vita|A gossip journalist drifts through Rome's glamorous and empty high life.|Fellini's famous film, with Anita Ekberg in the Trevi Fountain.
+Moonlight|Three chapters in the life of a young Black man in Miami as he grows up and finds himself.|A beautiful film that won the Oscar for Best Picture.
+Touki Bouki|A young couple in Dakar dream of escaping to Paris.|A wild, experimental landmark of African cinema.
+Andrei Rublev|The life of a famous 15th-century Russian icon painter during a violent era.|Tarkovsky's huge historical epic, with an unforgettable bell-casting sequence.
+La Jetée|After a nuclear war, a man is sent back in time to find a woman he remembers.|A 28-minute film told almost only in still photographs. It inspired 12 Monkeys.
+The Gleaners and I|Agnès Varda travels around France filming people who collect what others throw away.|A playful, personal documentary about waste and creativity.
+L'Avventura|A woman disappears on an island trip, and her lover and best friend fall for each other while searching for her.|Antonioni's mystery without a solution changed modern cinema.
+Journey to Italy|An English couple's marriage falls apart during a trip to Naples.|A simple story that inspired the French New Wave.
+My Neighbor Totoro|Two sisters who move to the countryside meet friendly forest spirits, including the giant Totoro.|Miyazaki's gentle, magical film is loved by children and adults all over the world.
+Imitation of Life|Two single mothers, one white and one Black, build their lives together over many years.|A lush, emotional melodrama about race and motherhood.
+Histoire(s) du cinéma|Godard's personal video essay on the history of cinema and the 20th century.|A dense, ambitious work that critics consider a landmark.
+A Matter of Life and Death|A British pilot who should have died in the war argues for his life before a heavenly court.|A magical romantic fantasy with stunning designs.
+Céline and Julie Go Boating|Two women discover a strange house where the same melodrama plays out every day.|A playful, long and imaginative film, a cult favourite.
+A Brighter Summer Day|In 1960s Taipei, a teenage boy gets involved with gangs and first love.|A four-hour epic considered one of the greatest Taiwanese films.
+Sátántangó|The residents of a dying Hungarian farm collective await a mysterious man.|A seven-hour masterpiece with extremely long takes. It is very demanding.
+Blue Velvet|A young man finds a severed ear and uncovers the dark side of his small town.|David Lynch's disturbing and stylish thriller.
+The Spirit of the Beehive|A young girl in 1940s Spain becomes obsessed with Frankenstein after seeing the film.|A beautiful and poetic film about childhood.
+Pierrot le Fou|A bored man runs away with his ex-girlfriend on a road trip to the south of France.|Godard's colourful, playful and tragic road movie.
+The Shining|A writer becomes caretaker of an isolated hotel for the winter and slowly goes mad.|Kubrick's horror classic, with iconic scenes.
+Chungking Express|Two lovesick Hong Kong cops each meet a mysterious woman.|A playful and stylish film by Wong Kar Wai.
+Yi Yi|A year in the life of a middle-class family in Taipei.|A warm, wise and beautiful family drama.
+The Leopard|A Sicilian prince sees his world change during Italian unification.|A lavish epic with a famous ball scene.
+The Earrings of Madame de...|A pair of earrings passes between lovers and reveals their secrets.|Elegant camera work and a tragic romance.
+The General|A train engineer chases Union spies who have stolen his locomotive during the American Civil War.|Buster Keaton's masterpiece, with amazing real train stunts.
+Black Girl|A young Senegalese woman goes to work for a French family in France.|A powerful early film by Ousmane Sembène, a pioneer of African cinema.
+Tropical Malady|A love story between a soldier and a country boy turns into a mysterious jungle tale.|A strange and dreamlike film by a Thai master.
+</script>
+<script>
+{
+// title|year|director|minutes|language|bw|genres|ease 1-10|RT rank|S&S rank
+const RAW=`The Godfather|1972|Francis Ford Coppola|175|English|0|crime,drama|7|1|12
+Seven Samurai|1954|Akira Kurosawa|207|Japanese|1|action,drama|4|2|20
+Casablanca|1942|Michael Curtiz|102|English|1|romance,drama|8|3|63
+Rear Window|1954|Alfred Hitchcock|112|English|0|thriller|8|4|38
+L.A. Confidential|1997|Curtis Hanson|138|English|0|crime,thriller|8|5|
+On the Waterfront|1954|Elia Kazan|108|English|1|drama,crime|6|6|
+Chinatown|1974|Roman Polanski|130|English|0|crime,thriller|7|7|
+Modern Times|1936|Charlie Chaplin|87|Silent|1|comedy,silent|7|8|78
+The Battle of Algiers|1966|Gillo Pontecorvo|121|French|1|war,drama|4|9|45
+Schindler's List|1993|Steven Spielberg|195|English|1|war,drama|6|10|
+12 Angry Men|1957|Sidney Lumet|96|English|1|drama|7|11|
+All About Eve|1950|Joseph L. Mankiewicz|138|English|1|drama|6|12|
+Parasite|2019|Bong Joon-ho|132|Korean|0|thriller,comedy|8|13|90
+Singin' in the Rain|1952|Gene Kelly, Stanley Donen|103|English|0|musical,comedy|8|14|10
+Stop Making Sense|1984|Jonathan Demme|88|English|0|documentary,music|8|15|
+Sunset Boulevard|1950|Billy Wilder|110|English|1|drama,noir|7|16|78
+Toy Story|1995|John Lasseter|81|English|0|animation,family|10|17|
+The Third Man|1949|Carol Reed|104|English|1|noir,thriller|6|18|63
+Toy Story 2|1999|John Lasseter|92|English|0|animation,family|10|19|
+Top Gun: Maverick|2022|Joseph Kosinski|131|English|0|action|10|20|
+Star Wars: A New Hope|1977|George Lucas|121|English|0|sci-fi,adventure|10|21|
+Godzilla Minus One|2023|Takashi Yamazaki|125|Japanese|0|sci-fi,action|7|22|
+Cool Hand Luke|1967|Stuart Rosenberg|127|English|0|drama|7|23|
+The Philadelphia Story|1940|George Cukor|112|English|1|comedy,romance|6|24|
+How to Train Your Dragon|2010|Dean DeBlois, Chris Sanders|98|English|0|animation,family|10|25|
+M|1931|Fritz Lang|117|German|1|crime,thriller|4|26|36
+Citizen Kane|1941|Orson Welles|119|English|1|drama|5|27|3
+The Godfather Part II|1974|Francis Ford Coppola|202|English|0|crime,drama|6|28|
+Three Colors: Red|1994|Krzysztof Kieślowski|99|French|0|drama|4|29|
+The Decalogue|1989|Krzysztof Kieślowski|572|Polish|0|drama|2|30|
+A Separation|2011|Asghar Farhadi|123|Persian|0|drama|5|31|
+The Kid|1921|Charlie Chaplin|68|Silent|1|comedy,silent|6|32|
+Summer of Soul|2021|Questlove|118|English|0|documentary,music|8|33|
+Toy Story 3|2010|Lee Unkrich|103|English|0|animation,family|10|34|
+Finding Nemo|2003|Andrew Stanton|100|English|0|animation,family|10|35|
+Dr. Strangelove|1964|Stanley Kubrick|95|English|1|comedy,war|6|36|
+Still: A Michael J. Fox Movie|2023|Davis Guggenheim|95|English|0|documentary|8|37|
+Sinners|2025|Ryan Coogler|137|English|0|horror,drama|8|38|
+Up|2009|Pete Docter|96|English|0|animation,family|10|39|
+The Wages of Fear|1953|Henri-Georges Clouzot|131|French|1|thriller,adventure|4|40|
+The Maltese Falcon|1941|John Huston|100|English|1|noir,crime|6|41|
+Spotlight|2015|Tom McCarthy|129|English|0|drama|8|42|
+The Wrestler|2008|Darren Aronofsky|109|English|0|drama|7|43|
+Grave of the Fireflies|1988|Isao Takahata|89|Japanese|0|animation,war|5|44|
+North by Northwest|1959|Alfred Hitchcock|136|English|0|thriller,adventure|8|45|45
+Psycho|1960|Alfred Hitchcock|109|English|1|horror,thriller|7|46|31
+Bicycle Thieves|1948|Vittorio De Sica|89|Italian|1|drama|4|47|41
+Spider-Man: Into the Spider-Verse|2018|Bob Persichetti, Peter Ramsey, Rodney Rothman|117|English|0|animation,action|10|48|
+The Wizard of Oz|1939|Victor Fleming|102|English|0|musical,family,fantasy|8|49|
+The Father|2020|Florian Zeller|97|English|0|drama|6|50|
+It Happened One Night|1934|Frank Capra|105|English|1|comedy,romance|6|51|
+Spirited Away|2001|Hayao Miyazaki|125|Japanese|0|animation,fantasy|8|52|75
+The Treasure of the Sierra Madre|1948|John Huston|126|English|1|adventure,western|6|53|
+The 400 Blows|1959|François Truffaut|99|French|1|drama|5|54|50
+Zootopia|2016|Byron Howard, Rich Moore|108|English|0|animation,family|10|55|
+Double Indemnity|1944|Billy Wilder|107|English|1|noir,crime|6|56|
+Annie Hall|1977|Woody Allen|93|English|0|comedy,romance|7|57|
+Man on Wire|2008|James Marsh|94|English|0|documentary|8|58|
+Wallace & Gromit: Vengeance Most Fowl|2024|Nick Park, Merlin Crossingham|79|English|0|animation,family|10|59|
+Coco|2017|Lee Unkrich|105|English|0|animation,family|10|60|
+The Wild Robot|2024|Chris Sanders|102|English|0|animation,family|10|61|
+Inside Out|2015|Pete Docter|95|English|0|animation,family|10|62|
+The Sorrow and the Pity|1969|Marcel Ophuls|251|French|1|documentary,war|2|63|
+Shoplifters|2018|Hirokazu Kore-eda|121|Japanese|0|drama|6|64|
+Kind Hearts and Coronets|1949|Robert Hamer|106|English|1|comedy,crime|6|65|
+Tampopo|1985|Juzo Itami|114|Japanese|0|comedy|6|66|
+Mission: Impossible - Fallout|2018|Christopher McQuarrie|147|English|0|action|10|67|
+Witness for the Prosecution|1957|Billy Wilder|116|English|1|crime,drama|7|68|
+Tokyo Story|1953|Yasujirō Ozu|136|Japanese|1|drama|3|69|4
+Before Sunrise|1995|Richard Linklater|101|English|0|romance|8|70|
+Jaws|1975|Steven Spielberg|124|English|0|thriller,adventure|9|71|
+Wolfwalkers|2020|Tomm Moore, Ross Stewart|103|English|0|animation,family|9|72|
+Nights of Cabiria|1957|Federico Fellini|110|Italian|1|drama|4|73|
+The Good, the Bad and the Ugly|1966|Sergio Leone|178|English|0|western|7|74|
+Alien|1979|Ridley Scott|117|English|0|sci-fi,horror|8|75|
+Selma|2014|Ava DuVernay|128|English|0|drama,history|8|76|
+I'm Still Here|2024|Walter Salles|137|Portuguese|0|drama,history|6|77|
+Metropolis|1927|Fritz Lang|153|Silent|1|sci-fi,silent|3|78|67
+Are You There God? It's Me, Margaret.|2023|Kelly Fremon Craig|106|English|0|comedy,drama|9|79|
+A Man Escaped|1956|Robert Bresson|101|French|1|drama,thriller|3|80|95
+Paddington 2|2017|Paul King|103|English|0|family,comedy|10|81|
+All About My Mother|1999|Pedro Almodóvar|101|Spanish|0|drama|6|82|
+Fanny and Alexander|1982|Ingmar Bergman|188|Swedish|0|drama|3|83|
+The Last Picture Show|1971|Peter Bogdanovich|118|English|1|drama|6|84|
+Pather Panchali|1955|Satyajit Ray|125|Bengali|1|drama|3|85|35
+Stalker|1979|Andrei Tarkovsky|161|Russian|0|sci-fi|2|86|43
+A Hard Day's Night|1964|Richard Lester|87|English|1|comedy,music|7|87|
+Minding the Gap|2018|Bing Liu|93|English|0|documentary|7|88|
+Laura|1944|Otto Preminger|88|English|1|noir|6|89|
+Let the Right One In|2008|Tomas Alfredson|115|Swedish|0|horror,romance|6|90|
+No Other Land|2024|Basel Adra, Yuval Abraham, Hamdan Ballal, Rachel Szor|95|Arabic|0|documentary|5|91|
+Crip Camp|2020|Nicole Newnham, James LeBrecht|108|English|0|documentary|8|92|
+The Best Years of Our Lives|1946|William Wyler|172|English|1|drama|5|93|
+All Quiet on the Western Front|1930|Lewis Milestone|152|English|1|war|4|94|
+The Shop Around the Corner|1940|Ernst Lubitsch|99|English|1|comedy,romance|7|95|
+Rome, Open City|1945|Roberto Rossellini|103|Italian|1|war,drama|4|96|
+Ikiru|1952|Akira Kurosawa|143|Japanese|1|drama|4|97|
+His Girl Friday|1940|Howard Hawks|92|English|1|comedy|6|98|
+Knives Out|2019|Rian Johnson|130|English|0|crime,comedy|10|99|
+The Gold Rush|1925|Charlie Chaplin|95|Silent|1|comedy,silent|6|100|
+Short Term 12|2013|Destin Daniel Cretton|96|English|0|drama|8|101|
+Anatomy of a Murder|1959|Otto Preminger|160|English|1|crime,drama|5|102|
+Ghostlight|2024|Kelly O'Sullivan, Alex Thompson|115|English|0|drama|7|103|
+Apollo 11|2019|Todd Douglas Miller|93|English|0|documentary|8|104|
+Super/Man: The Christopher Reeve Story|2024|Ian Bonhôte, Peter Ettedgui|104|English|0|documentary|8|105|
+Your Name|2016|Makoto Shinkai|106|Japanese|0|animation,romance|8|106|
+They Shall Not Grow Old|2018|Peter Jackson|99|English|0|documentary,war|6|107|
+La Strada|1954|Federico Fellini|108|Italian|1|drama|4|108|
+The Holdovers|2023|Alexander Payne|133|English|0|comedy,drama|9|109|
+Won't You Be My Neighbor?|2018|Morgan Neville|94|English|0|documentary|8|110|
+The Lord of the Rings: The Two Towers|2002|Peter Jackson|179|English|0|fantasy,adventure|8|111|
+The Terminator|1984|James Cameron|107|English|0|sci-fi,action|9|112|
+Sanjuro|1962|Akira Kurosawa|96|Japanese|1|action,comedy|5|113|
+Rebecca|1940|Alfred Hitchcock|130|English|1|thriller,romance|6|114|
+Inside Job|2010|Charles Ferguson|109|English|0|documentary|7|115|
+Night and Fog|1955|Alain Resnais|32|French|0|documentary,war|4|116|
+The Seed of the Sacred Fig|2024|Mohammad Rasoulof|168|Persian|0|drama,thriller|4|117|
+Shadow of a Doubt|1943|Alfred Hitchcock|108|English|1|thriller|7|118|
+Goldfinger|1964|Guy Hamilton|110|English|0|action,adventure|9|119|
+Murderball|2005|Henry Alex Rubin, Dana Adam Shapiro|88|English|0|documentary|8|120|
+High and Low|1963|Akira Kurosawa|143|Japanese|1|crime,thriller|5|121|
+Woman in the Dunes|1964|Hiroshi Teshigahara|147|Japanese|1|drama|2|122|
+The Lady Eve|1941|Preston Sturges|94|English|1|comedy,romance|6|123|
+The Last Waltz|1978|Martin Scorsese|117|English|0|documentary,music|7|124|
+Ali: Fear Eats the Soul|1974|Rainer Werner Fassbinder|93|German|0|drama,romance|4|125|52
+Ugetsu|1953|Kenji Mizoguchi|96|Japanese|1|drama,fantasy|3|126|90
+Get Out|2017|Jordan Peele|104|English|0|horror,thriller|9|127|95
+Army of Shadows|1969|Jean-Pierre Melville|145|French|0|war,thriller|4|128|
+Portrait of a Lady on Fire|2019|Céline Sciamma|122|French|0|romance,drama|5|129|30
+The Big Sick|2017|Michael Showalter|120|English|0|comedy,romance|9|130|
+The Adventures of Robin Hood|1938|Michael Curtiz, William Keighley|102|English|0|adventure|7|131|
+Anvil! The Story of Anvil|2008|Sacha Gervasi|80|English|0|documentary,music|8|132|
+Good Will Hunting|1997|Gus Van Sant|126|English|0|drama|9|133|
+Maiden|2018|Alex Holmes|97|English|0|documentary|8|134|
+I Am Cuba|1964|Mikhail Kalatozov|141|Spanish|1|drama|3|135|
+The Passion of Joan of Arc|1928|Carl Th. Dreyer|82|Silent|1|drama,silent|2|136|21
+Argo|2012|Ben Affleck|120|English|0|thriller|9|137|
+Crouching Tiger, Hidden Dragon|2000|Ang Lee|120|Mandarin|0|action,fantasy|7|138|
+The Silence of the Lambs|1991|Jonathan Demme|118|English|0|thriller,horror|8|139|
+Goodfellas|1990|Martin Scorsese|146|English|0|crime|8|140|63
+Collective|2019|Alexander Nanau|109|Romanian|0|documentary|5|141|
+Safety Last!|1923|Fred C. Newmeyer, Sam Taylor|70|Silent|1|comedy,silent|6|142|
+Toy Story 4|2019|Josh Cooley|100|English|0|animation,family|10|143|
+Mr. Smith Goes to Washington|1939|Frank Capra|129|English|1|drama|6|144|
+The Pianist|2002|Roman Polanski|150|English|0|war,drama|6|145|
+My Life as a Zucchini|2016|Claude Barras|66|French|0|animation|7|146|
+The Ascent|1977|Larisa Shepitko|111|Russian|1|war|2|147|
+Mad Max: Fury Road|2015|George Miller|120|English|0|action|9|148|
+Faces Places|2017|Agnès Varda, JR|94|French|0|documentary|7|149|
+Minari|2020|Lee Isaac Chung|115|Korean|0|drama|7|150|
+BlackBerry|2023|Matt Johnson|120|English|0|comedy,drama|9|151|
+The Lavender Hill Mob|1951|Charles Crichton|81|English|1|comedy,crime|7|152|
+Das Boot|1981|Wolfgang Petersen|149|German|0|war,thriller|5|153|
+Once|2007|John Carney|86|English|0|romance,music|8|154|
+The Dark Knight|2008|Christopher Nolan|152|English|0|action,crime|9|155|
+Ivan's Childhood|1962|Andrei Tarkovsky|95|Russian|1|war|3|156|
+Rashomon|1950|Akira Kurosawa|88|Japanese|1|drama,crime|4|157|41
+Kes|1969|Ken Loach|110|English|0|drama|6|158|
+Wadjda|2012|Haifaa al-Mansour|98|Arabic|0|drama,family|7|159|
+Beauty and the Beast|1991|Gary Trousdale, Kirk Wise|84|English|0|animation,musical|10|160|
+Top Hat|1935|Mark Sandrich|101|English|1|musical,comedy|6|161|
+Mission: Impossible - Dead Reckoning Part One|2023|Christopher McQuarrie|163|English|0|action|9|162|
+Sansho the Bailiff|1954|Kenji Mizoguchi|124|Japanese|1|drama|2|163|75
+Marcel the Shell with Shoes On|2021|Dean Fleischer Camp|90|English|0|animation,comedy|8|164|
+Spider-Man: Across the Spider-Verse|2023|Joaquim Dos Santos, Kemp Powers, Justin K. Thompson|140|English|0|animation,action|9|165|
+When We Were Kings|1996|Leon Gast|88|English|0|documentary|8|166|
+Life Itself|2014|Steve James|120|English|0|documentary|7|167|
+The Bridge on the River Kwai|1957|David Lean|161|English|0|war|6|168|
+Woodstock|1970|Michael Wadleigh|184|English|0|documentary,music|5|169|
+Winter Soldier|1972|Winterfilm Collective|95|English|1|documentary,war|4|170|
+Harry Potter and the Deathly Hallows: Part 2|2011|David Yates|130|English|0|fantasy,adventure|9|171|
+Waltz with Bashir|2008|Ari Folman|90|Hebrew|0|animation,documentary,war|5|172|
+Raiders of the Lost Ark|1981|Steven Spielberg|115|English|0|adventure,action|10|173|
+Through a Glass Darkly|1961|Ingmar Bergman|91|Swedish|1|drama|2|174|
+Hamilton|2020|Thomas Kail|160|English|0|musical|8|175|
+Honeyland|2019|Tamara Kotevska, Ljubomir Stefanov|89|Macedonian|0|documentary|4|176|
+The Red Shoes|1948|Michael Powell, Emeric Pressburger|134|English|0|drama,musical|6|177|67
+The Promised Land|2023|Nikolaj Arcel|127|Danish|0|drama,history|6|178|
+Corpus Christi|2019|Jan Komasa|115|Polish|0|drama|5|179|
+Children of Paradise|1945|Marcel Carné|190|French|1|romance,drama|2|180|
+The King of Kong: A Fistful of Quarters|2007|Seth Gordon|79|English|0|documentary,comedy|9|181|
+The Fog of War|2003|Errol Morris|107|English|0|documentary,war|6|182|
+Blackfish|2013|Gabriela Cowperthwaite|83|English|0|documentary|8|183|
+Harlan County, U.S.A.|1976|Barbara Kopple|103|English|0|documentary|5|184|
+Sound of Metal|2019|Darius Marder|120|English|0|drama,music|7|185|
+Flow|2024|Gints Zilbalodis|85|No dialogue|0|animation,family|8|186|
+The Rescue|2021|E. Chai Vasarhelyi, Jimmy Chin|107|English|0|documentary|8|187|
+Hunt for the Wilderpeople|2016|Taika Waititi|101|English|0|comedy,adventure|10|188|
+Flee|2021|Jonas Poher Rasmussen|89|Danish|0|animation,documentary|6|189|
+Hoop Dreams|1994|Steve James|170|English|0|documentary|5|190|
+Tower|2016|Keith Maitland|82|English|0|documentary,animation|6|191|
+Capturing the Friedmans|2003|Andrew Jarecki|107|English|0|documentary,crime|5|192|
+Mirror|1975|Andrei Tarkovsky|107|Russian|0|experimental|1|193|31
+Meet Me in St. Louis|1944|Vincente Minnelli|113|English|0|musical,family|6|194|
+Mr. Death|1999|Errol Morris|91|English|0|documentary|5|195|
+Ordet|1955|Carl Th. Dreyer|126|Danish|1|drama|2|196|48
+The Conformist|1970|Bernardo Bertolucci|113|Italian|0|drama,thriller|3|197|
+Strangers on a Train|1951|Alfred Hitchcock|101|English|1|thriller|7|198|
+Free Solo|2018|E. Chai Vasarhelyi, Jimmy Chin|100|English|0|documentary|9|199|
+Ran|1985|Akira Kurosawa|162|Japanese|0|war,drama|3|200|
+Sing Sing|2023|Greg Kwedar|107|English|0|drama|7|201|
+Sunrise|1927|F.W. Murnau|94|Silent|1|romance,silent|4|202|11
+76 Days|2020|Hao Wu, Weixi Chen|93|Mandarin|0|documentary|4|203|
+Aladdin|1992|Ron Clements, John Musker|90|English|0|animation,musical|10|204|
+The Social Network|2010|David Fincher|120|English|0|drama|9|205|
+In the Heat of the Night|1967|Norman Jewison|109|English|0|crime,drama|7|206|
+Eighth Grade|2018|Bo Burnham|93|English|0|comedy,drama|8|207|
+Late Spring|1949|Yasujirō Ozu|108|Japanese|1|drama|3|208|21
+Paths of Glory|1957|Stanley Kubrick|88|English|1|war|6|209|
+Persepolis|2007|Marjane Satrapi, Vincent Paronnaud|96|French|1|animation,drama|6|210|
+Sullivan's Travels|1941|Preston Sturges|90|English|1|comedy|6|211|
+For Sama|2019|Waad al-Kateab, Edward Watts|100|Arabic|0|documentary,war|3|212|
+Hell or High Water|2016|David Mackenzie|102|English|0|crime,western|9|213|
+Saving Private Ryan|1998|Steven Spielberg|169|English|0|war,action|8|214|
+Monsters, Inc.|2001|Pete Docter|92|English|0|animation,family|10|215|
+Angels with Dirty Faces|1938|Michael Curtiz|97|English|1|crime|6|216|
+The Quiet Girl|2022|Colm Bairéad|95|Irish|0|drama|5|217|
+The Cameraman|1928|Buster Keaton, Edward Sedgwick|76|Silent|1|comedy,silent|6|218|
+Sweet Smell of Success|1957|Alexander Mackendrick|96|English|1|drama,noir|6|219|
+12 Years a Slave|2013|Steve McQueen|134|English|0|drama,history|6|220|
+King Kong|1933|Merian C. Cooper, Ernest B. Schoedsack|100|English|1|adventure,fantasy|6|221|
+L'Atalante|1934|Jean Vigo|89|French|1|romance|3|222|34
+Day of Wrath|1943|Carl Th. Dreyer|97|Danish|1|drama|2|223|
+Captain Blood|1935|Michael Curtiz|119|English|1|adventure|6|224|
+Quai des Orfèvres|1947|Henri-Georges Clouzot|106|French|1|crime|4|225|
+Pan's Labyrinth|2006|Guillermo del Toro|118|Spanish|0|fantasy,war|7|226|
+A Fistful of Dollars|1964|Sergio Leone|99|English|0|western|8|227|
+The Iron Giant|1999|Brad Bird|86|English|0|animation,family|10|228|
+Dog Day Afternoon|1975|Sidney Lumet|125|English|0|crime,drama|7|229|
+The Grapes of Wrath|1940|John Ford|129|English|1|drama|5|230|
+The Endless Summer|1966|Bruce Brown|95|English|0|documentary|7|231|
+Lady Bird|2017|Greta Gerwig|94|English|0|comedy,drama|9|232|
+Halloween|1978|John Carpenter|91|English|0|horror|8|233|
+Unforgiven|1992|Clint Eastwood|131|English|0|western|7|234|
+Brooklyn|2015|John Crowley|112|English|0|romance,drama|8|235|
+Catch Me If You Can|2002|Steven Spielberg|141|English|0|crime,comedy|10|236|
+I Vitelloni|1953|Federico Fellini|104|Italian|1|comedy,drama|4|237|
+I Am Not Your Negro|2016|Raoul Peck|93|English|0|documentary|6|238|
+Memento|2000|Christopher Nolan|113|English|0|thriller|7|239|
+The Insider|1999|Michael Mann|157|English|0|drama,thriller|7|240|
+Monster|2023|Hirokazu Kore-eda|126|Japanese|0|drama|5|241|
+The Thin Man|1934|W.S. Van Dyke|91|English|1|comedy,crime|7|242|
+Love and Death|1975|Woody Allen|85|English|0|comedy|7|243|
+La Haine|1995|Mathieu Kassovitz|98|French|1|drama,crime|5|244|
+Forbidden Games|1952|René Clément|86|French|1|war,drama|4|245|
+The Lost Weekend|1945|Billy Wilder|101|English|1|drama|5|246|
+The Killers|1946|Robert Siodmak|103|English|1|noir|6|247|
+Star Trek|2009|J.J. Abrams|127|English|0|sci-fi,action|10|248|
+The Fallen Idol|1948|Carol Reed|95|English|1|thriller|6|249|
+Jalsaghar (The Music Room)|1958|Satyajit Ray|100|Bengali|1|drama|2|250|
+Black Narcissus|1947|Michael Powell, Emeric Pressburger|101|English|0|drama|5|251|
+Ratatouille|2007|Brad Bird|111|English|0|animation,family|10|252|
+Maria Full of Grace|2004|Joshua Marston|101|Spanish|0|drama,crime|6|253|
+Life of Brian|1979|Terry Jones|94|English|0|comedy|9|254|
+Holiday|1938|George Cukor|95|English|1|comedy,romance|6|255|
+Guillermo del Toro's Pinocchio|2022|Guillermo del Toro, Mark Gustafson|117|English|0|animation,fantasy|8|256|
+Whiplash|2014|Damien Chazelle|106|English|0|drama,music|9|257|
+Battleship Potemkin|1925|Sergei M. Eisenstein|75|Silent|1|war,silent|3|258|54
+Make Way for Tomorrow|1937|Leo McCarey|92|English|1|drama|5|259|
+Quiz Show|1994|Robert Redford|133|English|0|drama|8|260|
+Salesman|1969|Albert Maysles, David Maysles, Charlotte Zwerin|91|English|1|documentary|4|261|
+Spider-Man: No Way Home|2021|Jon Watts|148|English|0|action,sci-fi|10|262|
+WALL-E|2008|Andrew Stanton|98|English|0|animation,sci-fi|10|263|
+The Princess Bride|1987|Rob Reiner|98|English|0|fantasy,comedy|10|264|
+The Farewell|2019|Lulu Wang|100|Mandarin|0|comedy,drama|7|265|
+Simon of the Desert|1965|Luis Buñuel|45|Spanish|1|comedy|3|266|
+Grand Illusion|1937|Jean Renoir|114|French|1|war,drama|4|267|
+Suzume|2022|Makoto Shinkai|122|Japanese|0|animation,fantasy|8|268|
+Au Hasard Balthazar|1966|Robert Bresson|95|French|1|drama|2|269|25
+Umberto D.|1952|Vittorio De Sica|89|Italian|1|drama|3|270|
+A Night to Remember|1958|Roy Ward Baker|123|English|1|drama,history|6|271|
+The Handmaiden|2016|Park Chan-wook|145|Korean|0|thriller,romance|6|272|
+The Band's Visit|2007|Eran Kolirin|87|Hebrew|0|comedy,drama|6|273|
+The Mitchells vs. the Machines|2021|Mike Rianda|113|English|0|animation,comedy|10|274|
+Touch of Evil|1958|Orson Welles|111|English|1|noir,crime|5|275|
+The Empire Strikes Back|1980|Irvin Kershner|124|English|0|sci-fi,adventure|10|276|
+Stray Dog|1949|Akira Kurosawa|122|Japanese|1|crime,noir|4|277|
+Once Upon a Time in the West|1968|Sergio Leone|166|English|0|western|5|278|95
+The Discreet Charm of the Bourgeoisie|1972|Luis Buñuel|102|French|0|comedy|3|279|
+BPM (Beats per Minute)|2017|Robin Campillo|143|French|0|drama|4|280|
+The King's Speech|2010|Tom Hooper|118|English|0|drama,history|9|281|
+Brazil|1985|Terry Gilliam|142|English|0|sci-fi,comedy|6|282|
+Local Hero|1983|Bill Forsyth|111|English|0|comedy|7|283|
+Le Cercle Rouge|1970|Jean-Pierre Melville|140|French|0|crime,thriller|4|284|
+I Was Born, But...|1932|Yasujirō Ozu|100|Silent|1|comedy,silent|3|285|
+Pulp Fiction|1994|Quentin Tarantino|154|English|0|crime|9|286|
+The French Connection|1971|William Friedkin|104|English|0|crime,action|8|287|
+Robot Dreams|2023|Pablo Berger|102|No dialogue|0|animation|8|288|
+Aliens|1986|James Cameron|137|English|0|sci-fi,action|9|289|
+Yojimbo|1961|Akira Kurosawa|110|Japanese|1|action,western|5|290|
+Playtime|1967|Jacques Tati|124|French|0|comedy|3|291|23
+My Left Foot|1989|Jim Sheridan|103|English|0|drama|7|292|
+8½|1963|Federico Fellini|138|Italian|1|drama|2|293|31
+Sling Blade|1996|Billy Bob Thornton|135|English|0|drama|6|294|
+God's Own Country|2017|Francis Lee|104|English|0|romance,drama|6|295|
+Eternal Sunshine of the Spotless Mind|2004|Michel Gondry|108|English|0|romance,sci-fi|8|296|
+Dolemite Is My Name|2019|Craig Brewer|118|English|0|comedy|9|297|
+The Ladykillers|1955|Alexander Mackendrick|91|English|0|comedy,crime|7|298|
+Leave No Trace|2018|Debra Granik|109|English|0|drama|6|299|
+One Flew Over the Cuckoo's Nest|1975|Miloš Forman|133|English|0|drama|8|300|
+Jeanne Dielman, 23 quai du Commerce, 1080 Bruxelles|1975|Chantal Akerman|201|French|0|experimental,drama|1||1
+Vertigo|1958|Alfred Hitchcock|128|English|0|thriller,romance|6||2
+In the Mood for Love|2000|Wong Kar Wai|98|Cantonese|0|romance|4||5
+2001: A Space Odyssey|1968|Stanley Kubrick|149|English|0|sci-fi|3||6
+Beau Travail|1998|Claire Denis|92|French|0|drama|2||7
+Mulholland Drive|2001|David Lynch|147|English|0|thriller,mystery|3||8
+Man with a Movie Camera|1929|Dziga Vertov|68|Silent|1|documentary,silent,experimental|2||9
+The Rules of the Game|1939|Jean Renoir|110|French|1|comedy,drama|3||13
+Cléo from 5 to 7|1962|Agnès Varda|90|French|1|drama|4||14
+The Searchers|1956|John Ford|119|English|0|western|6||15
+Meshes of the Afternoon|1943|Maya Deren, Alexander Hackenschmied|14|Silent|1|experimental,silent|3||16
+Close-Up|1990|Abbas Kiarostami|98|Persian|0|drama,documentary|2||17
+Persona|1966|Ingmar Bergman|83|Swedish|1|drama,experimental|2||18
+Apocalypse Now|1979|Francis Ford Coppola|147|English|0|war|6||19
+Do the Right Thing|1989|Spike Lee|120|English|0|drama,comedy|8||24
+The Night of the Hunter|1955|Charles Laughton|92|English|1|thriller|6||25
+Shoah|1985|Claude Lanzmann|566|French|0|documentary|1||27
+Daisies|1966|Věra Chytilová|76|Czech|0|comedy,experimental|2||28
+Taxi Driver|1976|Martin Scorsese|114|English|0|drama,crime|7||29
+City Lights|1931|Charlie Chaplin|87|Silent|1|comedy,romance,silent|6||36
+Breathless|1960|Jean-Luc Godard|90|French|1|crime,romance|4||38
+Some Like It Hot|1959|Billy Wilder|121|English|1|comedy|8||38
+Killer of Sheep|1978|Charles Burnett|80|English|1|drama|3||43
+Barry Lyndon|1975|Stanley Kubrick|185|English|0|drama,history|3||45
+Wanda|1970|Barbara Loden|102|English|0|drama|3||48
+The Piano|1993|Jane Campion|121|English|0|romance,drama|5||50
+News from Home|1976|Chantal Akerman|85|French|0|experimental,documentary|1||52
+The Apartment|1960|Billy Wilder|125|English|1|comedy,romance|8||54
+Sherlock Jr.|1924|Buster Keaton|45|Silent|1|comedy,silent|7||54
+Contempt|1963|Jean-Luc Godard|103|French|0|drama|3||54
+Blade Runner|1982|Ridley Scott|117|English|0|sci-fi|6||54
+Sans Soleil|1983|Chris Marker|100|French|0|documentary,experimental|1||59
+Daughters of the Dust|1991|Julie Dash|112|English|0|drama|2||60
+La Dolce Vita|1960|Federico Fellini|174|Italian|1|drama|3||60
+Moonlight|2016|Barry Jenkins|111|English|0|drama|7||60
+Touki Bouki|1973|Djibril Diop Mambéty|85|Wolof|0|drama,experimental|2||66
+Andrei Rublev|1966|Andrei Tarkovsky|205|Russian|1|drama,history|1||67
+La Jetée|1962|Chris Marker|28|French|1|sci-fi,experimental|4||67
+The Gleaners and I|2000|Agnès Varda|82|French|0|documentary|4||67
+L'Avventura|1960|Michelangelo Antonioni|143|Italian|1|drama|2||72
+Journey to Italy|1954|Roberto Rossellini|97|English|1|drama,romance|3||72
+My Neighbor Totoro|1988|Hayao Miyazaki|86|Japanese|0|animation,family|9||72
+Imitation of Life|1959|Douglas Sirk|125|English|0|drama|6||75
+Histoire(s) du cinéma|1988|Jean-Luc Godard|266|French|0|experimental,documentary|1||78
+A Matter of Life and Death|1946|Michael Powell, Emeric Pressburger|104|English|0|romance,fantasy|6||78
+Céline and Julie Go Boating|1974|Jacques Rivette|193|French|0|comedy,experimental|1||78
+A Brighter Summer Day|1991|Edward Yang|237|Mandarin|0|drama|1||78
+Sátántangó|1994|Béla Tarr|432|Hungarian|1|drama|1||78
+Blue Velvet|1986|David Lynch|120|English|0|thriller,mystery|5||85
+The Spirit of the Beehive|1973|Víctor Erice|97|Spanish|0|drama|3||85
+Pierrot le Fou|1965|Jean-Luc Godard|110|French|0|crime,romance|3||85
+The Shining|1980|Stanley Kubrick|146|English|0|horror|7||88
+Chungking Express|1994|Wong Kar Wai|102|Cantonese|0|romance,comedy|5||88
+Yi Yi|2000|Edward Yang|173|Mandarin|0|drama|3||90
+The Leopard|1963|Luchino Visconti|186|Italian|0|drama,history|2||90
+The Earrings of Madame de...|1953|Max Ophuls|105|French|1|romance,drama|3||90
+The General|1926|Buster Keaton, Clyde Bruckman|78|Silent|1|comedy,silent|6||95
+Black Girl|1966|Ousmane Sembène|65|French|1|drama|4||95
+Tropical Malady|2004|Apichatpong Weerasethakul|118|Thai|0|romance,experimental|1||95`;
+
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const F=RAW.trim().split('\n').map((l,i)=>{const[t,y,d,m,lang,bw,g,e,r,b]=l.split('|');
+ return{id:slug(t+'-'+y),t,y:+y,d,m:+m,lang,bw:bw==='1',g:g.split(','),e:+e,r:r?+r:0,b:b?+b:0,i}});
+const byId=Object.fromEntries(F.map(f=>[f.id,f]));
+const NOTES=Object.fromEntries(document.getElementById('notes').textContent.trim().split('\n').map(l=>{const[t,a,w]=l.split('|');return[t,{a,w}]}));
+const aboutHTML=f=>{const n=NOTES[f.t];return n?`<div class="about"><h4>What it's about</h4><p>${esc(n.a)}</p><h4>Why it's a must-see</h4><p>${esc(n.w)}</p></div>`:'<div></div>'};
+const seen=new Set(),pendSeen=new Set();let seenT=0;
+const fresh=id=>{if(seen.has(id))return'';pendSeen.add(id);clearTimeout(seenT);seenT=setTimeout(()=>{pendSeen.forEach(x=>seen.add(x));pendSeen.clear()},700);return' fresh'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const dur=m=>m>=60?Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':''):m+'m';
+const easeWord=e=>e>=9?'Easy night in':e>=7?'Easy':e>=5?'Needs some focus':e>=3?'Demanding':'Very demanding';
+const prestige=f=>Math.min(f.r?f.r/300:1,f.b?f.b/100:1);
+
+// state
+let R={};           // id -> {a,b,w}
+let names={a:'Sundos',b:'Amir'};
+let ui={tab:'todo',q:'',genre:'',src:'',len:'',shown:60};
+let db=null,useLocal=false,canWrite=true;
+
+const genres=[...new Set(F.flatMap(f=>f.g))].sort();
+$('genre').insertAdjacentHTML('beforeend',genres.map(g=>`<option value="${esc(g)}">${esc(g[0].toUpperCase()+g.slice(1))}</option>`).join(''));
+
+const watched=id=>!!R[id]?.w;
+const avg=x=>{const v=[x.a,x.b].filter(n=>typeof n==='number'&&n>=1&&n<=10);return v.length?v.reduce((s,n)=>s+n,0)/v.length:null};
+
+// taste model: what features do your scores reward?
+const era=y=>y<1950?'films before 1950':y<1980?'1950s–70s films':y<2000?'80s–90s films':'films since 2000';
+const band=e=>e>=8?'easy films':e>=5?'mid-weight films':'demanding films';
+function feats(f){
+ const o=f.g.map(g=>'g:'+g);
+ f.d.split(', ').forEach(d=>o.push('d:'+d));
+ o.push('l:'+(f.lang==='English'?'English-language':f.lang==='Silent'||f.lang==='No dialogue'?'silent / no dialogue':'subtitled'));
+ o.push('e:'+era(f.y),'b:'+band(f.e));
+ if(f.bw)o.push('c:black and white');
+ if(f.m>=150)o.push('c:long films');
+ return o}
+const label=k=>{const[p,v]=[k.slice(0,1),k.slice(2)];return p==='g'?v+' films':p==='d'?v:v};
+function model(){
+ const rated=F.filter(f=>watched(f.id)).map(f=>({f,s:avg(R[f.id])})).filter(x=>x.s!==null);
+ if(!rated.length)return{n:0,mean:0,dev:{}};
+ const mean=rated.reduce((s,x)=>s+x.s,0)/rated.length;
+ const sum={},cnt={};
+ rated.forEach(({f,s})=>feats(f).forEach(k=>{sum[k]=(sum[k]||0)+(s-mean);cnt[k]=(cnt[k]||0)+1}));
+ const dev={};for(const k in sum)dev[k]={v:sum[k]/(cnt[k]+2),n:cnt[k]};
+ return{n:rated.length,mean,dev}}
+function pref(f,M){
+ if(!M.n)return{p:0,why:[]};
+ let p=0;const why=[];
+ feats(f).forEach(k=>{const d=M.dev[k];if(d){p+=d.v;if(Math.abs(d.v)>=.4)why.push([d.v,k])}});
+ p=Math.max(-3,Math.min(3,p));
+ why.sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]));
+ return{p,why:why.slice(0,2)}}
+
+function ordered(){
+ const M=model();
+ const todo=F.filter(f=>!watched(f.id));
+ const base=[...todo].sort((a,b)=>b.e-a.e||prestige(a)-prestige(b));
+ const baseRank=new Map(base.map((f,i)=>[f.id,i]));
+ const sc=new Map(todo.map(f=>[f.id,pref(f,M)]));
+ const w=Math.min(1,M.n/4);
+ const adj=[...todo].sort((a,b)=>(b.e+w*sc.get(b.id).p)-(a.e+w*sc.get(a.id).p)||prestige(a)-prestige(b));
+ return{M,list:adj,baseRank,sc}}
+
+function match(f){
+ if(ui.q){const q=ui.q.toLowerCase();if(!(f.t.toLowerCase().includes(q)||f.d.toLowerCase().includes(q)))return false}
+ if(ui.genre&&!f.g.includes(ui.genre))return false;
+ if(ui.src==='R'&&!f.r)return false;if(ui.src==='B'&&!f.b)return false;if(ui.src==='RB'&&!(f.r&&f.b))return false;
+ if(ui.len&&f.m>=+ui.len)return false;
+ return true}
+
+const srcBadges=f=>(f.r?`<span class="src">RT #${f.r}</span>`:'')+(f.b?`<span class="src">S&amp;S #${f.b}</span>`:'');
+const meter=e=>`<span class="meter" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<e?'on':''}"></i>`).join('')}</span>`;
+const metaLine=f=>`${esc(f.d)} · ${dur(f.m)} · ${esc(f.lang)}${f.bw?' · B&amp;W':''}`;
+
+function render(){
+ const fa=document.activeElement,fw=fa?.dataset?.w,fin=fw&&fa.closest('#next')?'#next':'#list';
+ draw();
+ if(fw&&!document.contains(fa))document.querySelector(`${fin} [data-w="${fw}"]`)?.focus({preventScroll:true})}
+function draw(){
+ const {M,list,baseRank,sc}=ordered();
+ const done=F.filter(f=>watched(f.id));
+ $('stats').innerHTML=`<div><b>${list.length}</b><span>still to see</span></div><div><b>${done.length}</b><span>watched together</span></div><div><b>${M.n?M.mean.toFixed(1):'–'}</b><span>your average score</span></div>`;
+ const nx=list[0];
+ $('next').innerHTML=nx?`<div><div class="k">Watch next</div><div class="t">${esc(nx.t)} ${nx.y}</div><div class="m">${metaLine(nx)} · ${easeWord(nx.e)}</div></div><p>${esc(NOTES[nx.t]?.a||'')}</p><button class="btn" data-w="${nx.id}">We watched it</button>`:`<div><div class="t">You have seen them all.</div></div>`;
+ $('tab-todo').setAttribute('aria-selected',ui.tab==='todo');$('tab-done').setAttribute('aria-selected',ui.tab==='done');
+ $('tab-todo').textContent=`To watch (${list.length})`;$('tab-done').textContent=`Watched (${done.length})`;
+ if(ui.tab==='todo'){
+  $('taste').innerHTML='';
+  const rows=list.map((f,i)=>({f,i})).filter(x=>match(x.f));
+  $('list').innerHTML=rows.slice(0,ui.shown).map(({f,i})=>{
+   const mv=baseRank.get(f.id)-i, s=sc.get(f.id);
+   const mvTxt=M.n&&mv?`<span class="mv ${mv>0?'up':'dn'}">${mv>0?'▲':'▼'} ${Math.abs(mv)}</span>`:'';
+   const why=s.why.length?`<div class="why">${s.why.map(([v,k])=>(v>0?'You liked ':'You were cooler on ')+esc(label(k))).join(' · ')}</div>`:'';
+   return`<li class="row${fresh(f.id)}"><div class="n">${i+1}${mvTxt}</div><div><div class="ti">${esc(f.t)} <small>${f.y}</small></div><div class="meta">${metaLine(f)}</div><div class="chips">${f.g.map(g=>`<span class="chip">${esc(g)}</span>`).join('')}${srcBadges(f)}</div><div class="ease">${meter(f.e)} ${easeWord(f.e)}</div>${why}</div>${aboutHTML(f)}<div class="act"><button class="btn" data-w="${f.id}">We watched it</button></div></li>`}).join('')||`<li class="note" style="padding:20px 0">${list.length?'No films match these filters.':'You have seen every film on the list.'}</li>`;
+  $('more').hidden=rows.length<=ui.shown;$('less').hidden=ui.shown<=60||rows.length<=60;
+ }else{
+  $('taste').innerHTML=tasteHTML(M);
+  const rows=done.filter(match).sort((a,b)=>(avg(R[b.id]||{})??0)-(avg(R[a.id]||{})??0));
+  $('list').innerHTML=rows.map((f,i)=>{const x=R[f.id]||{};
+   const s=k=>typeof x[k]==='number'?`<b>${x[k]}</b>`:'<b>–</b>';
+   return`<li class="row${fresh('w-'+f.id)}"><div class="n">${i+1}</div><div><div class="ti">${esc(f.t)} <small>${f.y}</small></div><div class="meta">${metaLine(f)}</div><div class="chips">${f.g.map(g=>`<span class="chip">${esc(g)}</span>`).join('')}${srcBadges(f)}</div></div>${aboutHTML(f)}<div class="act"><div class="sc"><span>${esc(names.a)}${s('a')}</span><span>${esc(names.b)}${s('b')}</span></div><button class="btn ghost" data-w="${f.id}">Edit scores</button></div></li>`}).join('')||`<li class="note" style="padding:20px 0">${done.length?'No watched films match these filters.':'Nothing watched yet. Pick a film in “To watch” and press “We watched it”.'}</li>`;
+  $('more').hidden=true;$('less').hidden=true;
+ }
+}
+function tasteHTML(M){
+ if(M.n<2)return'<div class="note">Score a couple of films and this panel will show what the list has learned about your taste.</div>';
+ const ks=Object.entries(M.dev).filter(([,d])=>d.n>=2).sort((a,b)=>b[1].v-a[1].v);
+ const up=ks.filter(([,d])=>d.v>.2).slice(0,4).map(([k])=>esc(label(k)));
+ const dn=ks.filter(([,d])=>d.v<-.2).slice(-4).reverse().map(([k])=>esc(label(k)));
+ return`<div class="taste"><div><h3>Moving up</h3><p>${up.length?up.join(', '):'Nothing stands out yet.'}</p></div><div><h3>Moving down</h3><p>${dn.length?dn.join(', '):'Nothing stands out yet.'}</p></div></div>`}
+
+// score dialog
+let cur=null,opener=null,ready=false;
+const okScore=v=>Number.isInteger(v)&&v>=1&&v<=10;
+function pick(el,who){el.innerHTML=Array.from({length:10},(_,i)=>`<button data-s="${i+1}" data-who="${who}" aria-pressed="${R[cur]?.[who]===i+1}" aria-label="${i+1} out of 10">${i+1}</button>`).join('')}
+function refreshPicks(){
+ if(!cur)return;const a=document.activeElement,k=a&&a.dataset&&a.dataset.who?[a.dataset.who,a.dataset.s]:null;
+ pick($('pickA'),'a');pick($('pickB'),'b');
+ if(k)document.querySelector(`#dlg [data-who="${k[0]}"][data-s="${k[1]}"]`)?.focus()}
+function openDlg(id,from){
+ if(!ready){setStatus('Still loading your scores. Try again in a moment.',true);return}
+ if(!canWrite){setStatus('You can see this list but not change it. Ask for Contributor access.',true);return}
+ cur=id;opener=from||null;const f=byId[id];
+ $('dlgT').textContent=f.t+' ('+f.y+')';$('dlgM').innerHTML=metaLine(f);
+ $('whoA').textContent=names.a+"'s score";$('whoB').textContent=names.b+"'s score";
+ pick($('pickA'),'a');pick($('pickB'),'b');
+ $('dlg').classList.add('open');document.querySelector('header').inert=true;document.querySelector('main').inert=true;$('done').focus();
+ if(!watched(id))setField(id,'w',true);
+}
+function closeDlg(){
+ const id=cur;$('dlg').classList.remove('open');document.querySelector('header').inert=false;document.querySelector('main').inert=false;cur=null;render();
+ const back=document.querySelector(`#list [data-w="${id}"]`)||$(ui.tab==='todo'?'tab-todo':'tab-done');
+ back?.focus();opener=null}
+
+// persistence: one tiny document per film and field (ratings/<film>~a, ~b, ~w),
+// so two people saving at once never overwrite each other.
+const queue={},pend={},seq={};
+function lset(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{setStatus('This browser would not save that change. Your scores may be lost on reload.',true);return false}}
+let srv={},srvNames={},statusKind='';
+// what the screen shows = last server state + this page's writes still in flight
+function compose(){
+ const out=JSON.parse(JSON.stringify(srv));
+ for(const key in pend){const i=key.lastIndexOf('~'),id=key.slice(0,i),k=key.slice(i+1),v=pend[key];
+  if(v==null){if(out[id]){delete out[id][k];if(!Object.keys(out[id]).length)delete out[id]}}else out[id]={...(out[id]||{}),[k]:v}}
+ R=out}
+function setField(id,k,v){
+ if(useLocal){
+  R[id]={...(R[id]||{}),[k]:v};if(v==null)delete R[id][k];if(!Object.keys(R[id]).length)delete R[id];
+  const st=readLocalRatings();st[id]={...(st[id]||{}),[k]:v};if(v==null)delete st[id][k];if(!Object.keys(st[id]).length)delete st[id];
+  lset('films.ratings',st);render();refreshPicks();return Promise.resolve(true)}
+ const key=id+'~'+k,n=seq[key]=(seq[key]||0)+1,ref=db.doc('ratings/'+key);
+ pend[key]=v;compose();render();refreshPicks();
+ return queue[key]=(queue[key]||Promise.resolve())
+  .then(()=>v==null?ref.delete():ref.set({v:k==='w'?1:v,at:Date.now()}))
+  .then(()=>{srv[id]={...(srv[id]||{}),[k]:v};if(v==null){delete srv[id][k];if(!Object.keys(srv[id]).length)delete srv[id]}
+         if(seq[key]===n)delete pend[key];compose();render();refreshPicks();return true},
+        e=>{if(seq[key]===n){delete pend[key];compose();render();refreshPicks()}fail(e);return false});
+}
+// "watched" is its own flag, so clearing it alone takes the film off the watched list
+function unwatch(id){setField(id,'w',null).then(ok=>{if(ok&&!R[id]?.w)['a','b'].forEach(k=>{if(R[id]?.[k]!=null)setField(id,k,null)})})}
+function fail(e){
+ if(e&&e.code==='invalid_argument'){canWrite=false;setStatus('You can see this list but not change it. Ask for Contributor access.',true)}
+ else setStatus('Could not save that change. Check your connection and try again.',true)}
+function setStatus(t,warn,kind){statusKind=t?(kind||'error'):'';const s=$('status');s.textContent=t;s.classList.toggle('warn',!!warn);s.hidden=!t}
+
+const cleanName=(v,d)=>typeof v==='string'&&v.trim()?v.trim().slice(0,40):d;
+function readLocalRatings(){const R2={};
+ try{const raw=JSON.parse(localStorage.getItem('films.ratings')||'{}');
+  if(raw&&typeof raw==='object')for(const id in raw){const x=raw[id];if(!byId[id]||!x||typeof x!=='object')continue;
+   const o={};if(okScore(x.a))o.a=x.a;if(okScore(x.b))o.b=x.b;if(x.w===true)o.w=true;if(Object.keys(o).length)R2[id]=o}}catch{}
+ return R2}
+function readLocalNames(){try{const n=JSON.parse(localStorage.getItem('films.names')||'null');
+  if(n&&typeof n==='object')return{a:cleanName(n.a,names.a),b:cleanName(n.b,names.b)}}catch{}return names}
+function loadLocal(){useLocal=true;R=readLocalRatings();names=readLocalNames();
+ addEventListener('storage',e=>{if(e.key==='films.ratings'){R=readLocalRatings();if(cur&&!R[cur]?.w)closeDlg();refreshPicks();render()}if(e.key==='films.names'){names=readLocalNames();syncNames();render()}});
+ setStatus('Scores are saved in this browser only, so they will not sync between your phones.',true,'info');syncNames();render()}
+
+function syncNames(){const a=$('nameA'),b=$('nameB');if(document.activeElement!==a)a.value=names.a;if(document.activeElement!==b)b.value=names.b}
+const nameSeq={a:0,b:0};
+async function saveName(k){
+ const el=$(k==='a'?'nameA':'nameB'),v=cleanName(el.value,k==='a'?'Person 1':'Person 2');
+ if(v===names[k]){el.value=v;return}
+ names={...names,[k]:v};render();
+ if(useLocal){lset('films.names',{...readLocalNames(),[k]:v});return}
+ if(!db)return;
+ const n=++nameSeq[k];
+ try{await db.doc('meta/name'+k.toUpperCase()).set({v});if(nameSeq[k]===n)srvNames[k]=v}
+ catch(e){if(nameSeq[k]===n){names={...names,[k]:srvNames[k]||(k==='a'?'Sundos':'Amir')};syncNames();render()}fail(e)}}
+
+function connect(){return new Promise(async done=>{
+ db=window.claude?.use?await window.claude.use('db').catch(()=>null):null;
+ if(!db){loadLocal();done();return}
+ let timer=setTimeout(()=>setStatus('Your scores can’t be reached yet. You can score films once they load.',true,'load'),10000);
+ db.collection('ratings').onSnapshot(snap=>{
+  const next={};
+  snap.docs.forEach(d=>{const i=d.id.lastIndexOf('~'),id=d.id.slice(0,i),k=d.id.slice(i+1),x=d.data()||{};
+   if(!byId[id]||!['a','b','w'].includes(k))return;
+   if(k==='w'){if(x.v===1)next[id]={...(next[id]||{}),w:true}}else if(okScore(x.v)){next[id]={...(next[id]||{}),[k]:x.v}}});
+  srv=next;compose();
+  if(cur&&!R[cur]?.w){closeDlg();setStatus('That film was just marked not watched on another device.',false,'info')}
+  if(!snap.metadata.fromCache){clearTimeout(timer);if(statusKind==='load'||statusKind==='loading')setStatus('');done()}
+  refreshPicks();render()},e=>{clearTimeout(timer);setStatus('Scores could not be loaded right now. Reload the page later to score films.',true)});
+ ['a','b'].forEach(k=>db.doc('meta/name'+k.toUpperCase()).onSnapshot(s=>{
+  if(s.exists){const v=cleanName((s.data()||{}).v,names[k]);if(!s.metadata.fromCache)srvNames[k]=v;
+   if(!s.metadata.hasPendingWrites){names={...names,[k]:v};syncNames();render()}}},()=>setStatus('Names could not be loaded right now.',true)));
+})}
+
+// events
+document.addEventListener('click',e=>{
+ const w=e.target.closest('[data-w]');if(w){openDlg(w.dataset.w,w);return}
+ const s=e.target.closest('[data-s]');if(s&&cur){const who=s.dataset.who,v=+s.dataset.s;
+  if(!watched(cur))setField(cur,'w',true);
+  setField(cur,who,R[cur]?.[who]===v?null:v);return}
+});
+$('done').onclick=closeDlg;
+$('unwatch').onclick=()=>{const id=cur;unwatch(id);closeDlg()};
+$('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
+addEventListener('keydown',e=>{
+ if(!cur)return;
+ if(e.key==='Escape'){closeDlg();return}
+ if(e.key==='Tab'){const f=[...document.querySelectorAll('#dlg button')];if(!f.length)return;
+  const i=f.indexOf(document.activeElement);
+  if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===-1||i===f.length-1)){e.preventDefault();f[0].focus()}}});
+$('tab-todo').onclick=()=>{ui.tab='todo';render()};$('tab-done').onclick=()=>{ui.tab='done';render()};
+$('q').oninput=e=>{ui.q=e.target.value;ui.shown=60;render()};
+['genre','src','len'].forEach(k=>$(k).onchange=e=>{ui[k]=e.target.value;ui.shown=60;render()});
+$('more').onclick=()=>{const k=ui.shown;ui.shown+=60;render();$('list').children[k]?.querySelector('button')?.focus()};
+$('less').onclick=()=>{ui.shown=60;render();$('list').scrollIntoView({block:'start'});$('list').querySelector('button')?.focus({preventScroll:true})};
+{const t=F.filter((_,i)=>i%3===0).map(f=>`<span>${esc(f.t)}</span>`).join('');$('ticker').innerHTML=t+t}
+$('nameA').disabled=$('nameB').disabled=true;
+$('nameA').onchange=()=>saveName('a');$('nameB').onchange=()=>saveName('b');
+
+function start(d){
+ if(d&&d.ui)Object.assign(ui,d.ui);
+ $('q').value=ui.q;$('genre').value=ui.genre;$('src').value=ui.src;$('len').value=ui.len;
+ syncNames();render();setStatus('Loading your scores…',false,'loading');connect().finally(()=>{ready=true;$('nameA').disabled=$('nameB').disabled=false})}
+window.claude?.hot?.snapshot?.(()=>({ui}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
