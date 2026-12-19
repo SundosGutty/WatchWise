@@ -959,7 +959,7 @@ function addFilm(id,x){
  if(!t||!y||slug(t+'-'+y)!==id||!/[a-z]/.test(id)||(byId[id]&&!byId[id].nw))return;
  const g=Array.isArray(x.g)?x.g.map(v=>str(v,30)).filter(v=>v&&/^[a-z][a-z -]*$/.test(v)).slice(0,4):[];
  const f={id,t,y,d:str(x.d,200)||'Unknown',m:Number.isFinite(x.m)&&x.m>=20&&x.m<=600?Math.round(x.m):100,lang:str(x.lang,40)||'English',bw:x.bw===true,
-  g:g.length?g:['drama'],e:Number.isInteger(x.e)&&x.e>=1&&x.e<=10?x.e:6,r:0,b:0,i:F.length,nw:true,score:str(x.score,60)||'',added:Number.isFinite(x.added)&&x.added<=Date.now()+864e5?x.added:0,poster:x.poster===true};
+  g:g.length?g:['drama'],e:Number.isInteger(x.e)&&x.e>=1&&x.e<=10?x.e:6,r:0,b:0,i:F.length,nw:true,score:str(x.score,60)||'',added:Number.isFinite(x.added)&&x.added<=Date.now()+864e5?x.added:0,poster:x.poster===true,pid:typeof x.posterId==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(x.posterId)?x.posterId:''};
  if(byId[id])Object.assign(byId[id],f,{i:byId[id].i});else{F.push(f);byId[id]=f}
  const a=str(x.about,600),w=str(x.why,600);(byId[id]).note=a&&w?{a,w}:null;
  return true}
@@ -1023,8 +1023,8 @@ const POSTERS=new Set(/*POSTERS*/["12-angry-men-1957","12-years-a-slave-2013","2
 const GH={drama:[262,330],comedy:[40,8],documentary:[188,222],animation:[292,196],crime:[352,276],thriller:[4,248],war:[32,95],romance:[334,14],'sci-fi':[200,262],action:[14,44],noir:[236,258],horror:[356,300],musical:[48,318],adventure:[150,38],western:[26,46],experimental:[168,290],fantasy:[274,178],family:[44,190]};
 const hues=f=>{const[a,b]=Object.prototype.hasOwnProperty.call(GH,f.g[0])?GH[f.g[0]]:[262,320];return`--h1:${a};--h2:${b}`};
 const BAD=new Set();
-const tile=(f,badge)=>{const img=(POSTERS.has(f.id)||f.poster)&&!BAD.has(f.id);return`<div class="poster${img?' has-img':''}" style="${hues(f)}">${img?`<img src="posters/${f.id}.jpg" alt="" loading="lazy" decoding="async" data-id="${f.id}">`:''}<span class="n">${badge}</span><div class="ti" aria-hidden="true">${esc(f.t)}</div></div>`};
-addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentNode?.classList.contains('has-img')){BAD.add(t.dataset.id);t.parentNode.classList.remove('has-img');t.remove()}},true);
+const tile=(f,badge)=>{const src=f.pid?'/_blob/'+f.pid:'posters/'+f.id+'.jpg',img=(POSTERS.has(f.id)||f.poster||f.pid)&&!BAD.has(src);return`<div class="poster${img?' has-img':''}" style="${hues(f)}">${img?`<img src="${src}" alt="" loading="lazy" decoding="async" data-src="${src}">`:''}<span class="n">${badge}</span><div class="ti" aria-hidden="true">${esc(f.t)}</div></div>`};
+addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentNode?.classList.contains('has-img')){BAD.add(t.dataset.src);t.parentNode.classList.remove('has-img');t.remove()}},true);
 const metaLine=f=>`${esc(f.d)} · ${dur(f.m)} · ${esc(f.lang)}${f.bw?' · B&amp;W':''}`;
 
 function render(){

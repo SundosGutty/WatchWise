@@ -47,7 +47,11 @@ What worked: I collected the posters once, shrank each one to a small file, and 
 
 The app can't search the web by itself, for the same safety reason. So new films come from a scheduled Claude task: on the 1st of every month it finds films from the last three months with strong reviews (90% or more on Rotten Tomatoes, or 80 or more on Metacritic, confirmed on a second site), skips anything already on our list, writes a short summary and an ease score for each, and adds their posters. The app picks them up from its online storage and shows them in "New & acclaimed".
 
-The catch was that the task runs on my laptop, so a closed laptop meant a missed month. I added a backup check that runs in the cloud two hours later: if the monthly run didn't happen, it emails me a link, and one click runs the whole thing again.
+Getting it to run on its own took two tries:
+1. **First, on my laptop.** It worked, but a closed laptop meant a missed month. I added a backup check in the cloud that emailed me a "run it again" link when that happened.
+2. **Then, fully in the cloud.** I found the cloud could write to the app's storage too. The only thing missing was the posters: the cloud is only allowed to reach websites I approve, so I added the two Wikipedia addresses the posters come from, plus Rotten Tomatoes. The posters now upload as images the app stores on its own, so the task never touches the app's code.
+
+Now my laptop isn't involved at all, and the backup email only arrives if a run actually fails. Wikipedia sometimes turns away busy cloud machines, so the task waits and tries again, and a film without a poster just gets a coloured title tile.
 
 ### Feeling like an app on the phone, and a website on the computer
 
@@ -60,10 +64,6 @@ We use it on the sofa from our phones and on the computer, so the same page had 
 ## What I improved
 
 **The design.** The first version was bright and busy. I redesigned it a few times until it felt right, and now it feels like a cosy movie night: dark and calm, so the posters stand out, with a playful 3D popcorn bucket you can spin or tap. The motion is gentle, and it stops completely on devices set to reduce motion.
-
-## What's next
-
-- **A monthly check that doesn't need my laptop.** I want the whole monthly task to run in the cloud, so the backup email is no longer needed.
 
 ## Use it yourself
 
