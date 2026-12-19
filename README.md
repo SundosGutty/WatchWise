@@ -19,7 +19,7 @@ So I stopped scrolling and made our own list. It holds only films that critics a
 - **A reason to watch.** Every film card shows its poster, what the film is about and why it's a must-see.
 - **Two scores, one list.** After a film, we tap "We watched it" and each give it a score from 1 to 10.
 - **The list learns.** Films similar to the ones we loved move up, and films similar to the ones we didn't move down. Each moved film shows ▲ or ▼ with how many places it moved, and the Watched tab shows what the list has learned about our taste.
-- **New releases, picked for us.** Once a month, new films that critics love join the list in a "New & acclaimed" row, already scored for how easy they are to watch.
+- **New releases, picked for us.** Once a month, new films that critics love arrive in a "New & acclaimed" row. When the next month's films arrive, the previous ones move into the main list and take their place by how easy they are and what our scores say we like, just like every other film.
 
 ## The hard parts
 

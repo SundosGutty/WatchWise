@@ -952,7 +952,9 @@ let db=null,useLocal=false,canWrite=true;
 
 const genres=[...new Set(F.flatMap(f=>f.g))].sort();
 // films added later by the monthly check (db collection "films")
-const NEW_DAYS=75;
+const BATCH_GAP=3*864e5; // films added within 3 days of the newest one form the current batch
+let LATEST=0;
+const syncLatest=()=>{const now=Date.now();LATEST=0;for(const f of F)if(f.nw&&f.added>LATEST&&f.added<=now)LATEST=f.added};
 const str=(v,n)=>typeof v==='string'&&v.trim()&&v.length<=n?v.trim():null;
 function addFilm(id,x){
  const t=str(x.t,150),y=Number.isInteger(x.y)&&x.y>=1888&&x.y<=2100?x.y:null;
@@ -963,7 +965,8 @@ function addFilm(id,x){
  if(byId[id])Object.assign(byId[id],f,{i:byId[id].i});else{F.push(f);byId[id]=f}
  const a=str(x.about,600),w=str(x.why,600);(byId[id]).note=a&&w?{a,w}:null;
  return true}
-const isNew=f=>f.nw&&f.added>Date.now()-NEW_DAYS*864e5&&f.added<=Date.now();
+// only the newest monthly batch sits in "New & acclaimed"; earlier batches join the main list
+const isNew=f=>f.nw&&LATEST>0&&f.added>=LATEST-BATCH_GAP&&f.added<=Date.now();
 function fillGenres(final=true){const gs=[...new Set(F.flatMap(f=>f.g))].sort(),sel=$('genre');sel.querySelectorAll('option[value]:not([value=""])').forEach(o=>o.remove());
  sel.insertAdjacentHTML('beforeend',gs.map(g=>`<option value="${esc(g)}">${esc(g[0].toUpperCase()+g.slice(1))}</option>`).join(''));
  if(final&&ui.genre&&!gs.includes(ui.genre)){ui.genre='';sel.value=''}else sel.value=ui.genre}
@@ -1002,7 +1005,8 @@ function pref(f,M){
 
 function ordered(){
  const M=model();
- const todo=F.filter(f=>!watched(f.id));
+ syncLatest();
+ const todo=F.filter(f=>!watched(f.id)&&!isNew(f));
  const base=[...todo].sort((a,b)=>b.e-a.e||prestige(a)-prestige(b));
  const baseRank=new Map(base.map((f,i)=>[f.id,i]));
  const sc=new Map(todo.map(f=>[f.id,pref(f,M)]));
@@ -1013,11 +1017,11 @@ function ordered(){
 function match(f){
  if(ui.q){const q=ui.q.toLowerCase();if(!(f.t.toLowerCase().includes(q)||f.d.toLowerCase().includes(q)))return false}
  if(ui.genre&&!f.g.includes(ui.genre))return false;
- if(ui.src==='N'&&!isNew(f))return false;if(ui.src==='R'&&!f.r)return false;if(ui.src==='B'&&!f.b)return false;if(ui.src==='RB'&&!(f.r&&f.b))return false;
+ if(ui.src==='N'&&!f.nw)return false;if(ui.src==='R'&&!f.r)return false;if(ui.src==='B'&&!f.b)return false;if(ui.src==='RB'&&!(f.r&&f.b))return false;
  if(ui.len&&f.m>=+ui.len)return false;
  return true}
 
-const srcBadges=f=>(isNew(f)?`<span class="src">New${f.score?' · '+esc(f.score):''}</span>`:'')+(f.r?`<span class="src">RT #${f.r}</span>`:'')+(f.b?`<span class="src">S&amp;S #${f.b}</span>`:'');
+const srcBadges=f=>(f.nw&&f.score?`<span class="src">${esc(f.score)}</span>`:'')+(f.r?`<span class="src">RT #${f.r}</span>`:'')+(f.b?`<span class="src">S&amp;S #${f.b}</span>`:'');
 const meter=e=>`<span class="meter" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<e?'on':''}"></i>`).join('')}</span>`;
 const POSTERS=new Set(/*POSTERS*/["12-angry-men-1957","12-years-a-slave-2013","2001-a-space-odyssey-1968","76-days-2020","8-1963","a-brighter-summer-day-1991","a-fistful-of-dollars-1964","a-hard-day-s-night-1964","a-man-escaped-1956","a-matter-of-life-and-death-1946","a-night-to-remember-1958","a-separation-2011","aladdin-1992","ali-fear-eats-the-soul-1974","alien-1979","aliens-1986","all-about-eve-1950","all-about-my-mother-1999","all-quiet-on-the-western-front-1930","anatomy-of-a-murder-1959","andrei-rublev-1966","angels-with-dirty-faces-1938","annie-hall-1977","anvil-the-story-of-anvil-2008","apocalypse-now-1979","apollo-11-2019","are-you-there-god-it-s-me-margaret-2023","argo-2012","army-of-shadows-1969","au-hasard-balthazar-1966","barry-lyndon-1975","battleship-potemkin-1925","beau-travail-1998","beauty-and-the-beast-1991","before-sunrise-1995","bicycle-thieves-1948","black-girl-1966","black-narcissus-1947","blackberry-2023","blackfish-2013","blade-runner-1982","blue-velvet-1986","bpm-beats-per-minute-2017","brazil-1985","breathless-1960","brooklyn-2015","captain-blood-1935","capturing-the-friedmans-2003","casablanca-1942","catch-me-if-you-can-2002","celine-and-julie-go-boating-1974","children-of-paradise-1945","chinatown-1974","chungking-express-1994","citizen-kane-1941","city-lights-1931","cleo-from-5-to-7-1962","close-up-1990","coco-2017","collective-2019","contempt-1963","cool-hand-luke-1967","corpus-christi-2019","crip-camp-2020","crouching-tiger-hidden-dragon-2000","daisies-1966","das-boot-1981","daughters-of-the-dust-1991","day-of-wrath-1943","do-the-right-thing-1989","dog-day-afternoon-1975","dolemite-is-my-name-2019","double-indemnity-1944","dr-strangelove-1964","eighth-grade-2018","eternal-sunshine-of-the-spotless-mind-2004","faces-places-2017","fanny-and-alexander-1982","finding-nemo-2003","flee-2021","flow-2024","for-sama-2019","forbidden-games-1952","free-solo-2018","get-out-2017","ghostlight-2024","god-s-own-country-2017","godzilla-minus-one-2023","goldfinger-1964","good-will-hunting-1997","goodfellas-1990","grand-illusion-1937","grave-of-the-fireflies-1988","guillermo-del-toro-s-pinocchio-2022","halloween-1978","hamilton-2020","harlan-county-u-s-a-1976","harry-potter-and-the-deathly-hallows-part-2-2011","hell-or-high-water-2016","high-and-low-1963","his-girl-friday-1940","histoire-s-du-cinema-1988","holiday-1938","honeyland-2019","hoop-dreams-1994","how-to-train-your-dragon-2010","hunt-for-the-wilderpeople-2016","i-am-cuba-1964","i-am-not-your-negro-2016","i-m-still-here-2024","i-vitelloni-1953","i-was-born-but-1932","ikiru-1952","imitation-of-life-1959","in-the-heat-of-the-night-1967","in-the-mood-for-love-2000","inside-job-2010","inside-out-2015","it-happened-one-night-1934","ivan-s-childhood-1962","jalsaghar-the-music-room-1958","jaws-1975","jeanne-dielman-23-quai-du-commerce-1080-bruxelles-1975","journey-to-italy-1954","kes-1969","killer-of-sheep-1978","kind-hearts-and-coronets-1949","king-kong-1933","knives-out-2019","l-a-confidential-1997","l-atalante-1934","l-avventura-1960","la-dolce-vita-1960","la-haine-1995","la-jetee-1962","la-strada-1954","lady-bird-2017","late-spring-1949","laura-1944","le-cercle-rouge-1970","leave-no-trace-2018","let-the-right-one-in-2008","life-itself-2014","life-of-brian-1979","local-hero-1983","love-and-death-1975","m-1931","mad-max-fury-road-2015","maiden-2018","make-way-for-tomorrow-1937","man-on-wire-2008","man-with-a-movie-camera-1929","maria-full-of-grace-2004","meet-me-in-st-louis-1944","memento-2000","meshes-of-the-afternoon-1943","metropolis-1927","minari-2020","minding-the-gap-2018","mirror-1975","mission-impossible-dead-reckoning-part-one-2023","mission-impossible-fallout-2018","modern-times-1936","monster-2023","monsters-inc-2001","moonlight-2016","mr-death-1999","mr-smith-goes-to-washington-1939","mulholland-drive-2001","murderball-2005","my-left-foot-1989","my-life-as-a-zucchini-2016","my-neighbor-totoro-1988","news-from-home-1976","night-and-fog-1955","nights-of-cabiria-1957","no-other-land-2024","north-by-northwest-1959","on-the-waterfront-1954","once-2007","once-upon-a-time-in-the-west-1968","one-flew-over-the-cuckoo-s-nest-1975","ordet-1955","paddington-2-2017","pan-s-labyrinth-2006","parasite-2019","pather-panchali-1955","paths-of-glory-1957","persepolis-2007","persona-1966","pierrot-le-fou-1965","playtime-1967","portrait-of-a-lady-on-fire-2019","psycho-1960","pulp-fiction-1994","quai-des-orfevres-1947","quiz-show-1994","raiders-of-the-lost-ark-1981","ran-1985","rashomon-1950","ratatouille-2007","rear-window-1954","rebecca-1940","robot-dreams-2023","rome-open-city-1945","safety-last-1923","salesman-1969","sanjuro-1962","sans-soleil-1983","sansho-the-bailiff-1954","satantango-1994","saving-private-ryan-1998","schindler-s-list-1993","selma-2014","seven-samurai-1954","shadow-of-a-doubt-1943","sherlock-jr-1924","shoah-1985","shoplifters-2018","short-term-12-2013","simon-of-the-desert-1965","sing-sing-2023","singin-in-the-rain-1952","sinners-2025","sling-blade-1996","some-like-it-hot-1959","sound-of-metal-2019","spider-man-across-the-spider-verse-2023","spider-man-into-the-spider-verse-2018","spider-man-no-way-home-2021","spirited-away-2001","spotlight-2015","stalker-1979","star-trek-2009","star-wars-a-new-hope-1977","still-a-michael-j-fox-movie-2023","stop-making-sense-1984","strangers-on-a-train-1951","stray-dog-1949","sullivan-s-travels-1941","summer-of-soul-2021","sunrise-1927","sunset-boulevard-1950","super-man-the-christopher-reeve-story-2024","suzume-2022","sweet-smell-of-success-1957","tampopo-1985","taxi-driver-1976","the-400-blows-1959","the-adventures-of-robin-hood-1938","the-apartment-1960","the-ascent-1977","the-band-s-visit-2007","the-battle-of-algiers-1966","the-best-years-of-our-lives-1946","the-big-sick-2017","the-bridge-on-the-river-kwai-1957","the-cameraman-1928","the-dark-knight-2008","the-decalogue-1989","the-discreet-charm-of-the-bourgeoisie-1972","the-earrings-of-madame-de-1953","the-empire-strikes-back-1980","the-endless-summer-1966","the-fallen-idol-1948","the-farewell-2019","the-father-2020","the-fog-of-war-2003","the-french-connection-1971","the-general-1926","the-gleaners-and-i-2000","the-godfather-1972","the-godfather-part-ii-1974","the-gold-rush-1925","the-good-the-bad-and-the-ugly-1966","the-grapes-of-wrath-1940","the-handmaiden-2016","the-holdovers-2023","the-insider-1999","the-iron-giant-1999","the-kid-1921","the-killers-1946","the-king-of-kong-a-fistful-of-quarters-2007","the-king-s-speech-2010","the-lady-eve-1941","the-ladykillers-1955","the-last-picture-show-1971","the-last-waltz-1978","the-lavender-hill-mob-1951","the-leopard-1963","the-lord-of-the-rings-the-two-towers-2002","the-lost-weekend-1945","the-maltese-falcon-1941","the-mitchells-vs-the-machines-2021","the-night-of-the-hunter-1955","the-passion-of-joan-of-arc-1928","the-philadelphia-story-1940","the-pianist-2002","the-piano-1993","the-princess-bride-1987","the-promised-land-2023","the-quiet-girl-2022","the-red-shoes-1948","the-rescue-2021","the-rules-of-the-game-1939","the-searchers-1956","the-seed-of-the-sacred-fig-2024","the-shining-1980","the-shop-around-the-corner-1940","the-silence-of-the-lambs-1991","the-social-network-2010","the-sorrow-and-the-pity-1969","the-spirit-of-the-beehive-1973","the-terminator-1984","the-thin-man-1934","the-third-man-1949","the-treasure-of-the-sierra-madre-1948","the-wages-of-fear-1953","the-wild-robot-2024","the-wizard-of-oz-1939","the-wrestler-2008","they-shall-not-grow-old-2018","three-colors-red-1994","through-a-glass-darkly-1961","tokyo-story-1953","top-gun-maverick-2022","top-hat-1935","touch-of-evil-1958","touki-bouki-1973","tower-2016","toy-story-1995","toy-story-2-1999","toy-story-3-2010","toy-story-4-2019","tropical-malady-2004","ugetsu-1953","umberto-d-1952","unforgiven-1992","up-2009","vertigo-1958","wadjda-2012","wall-e-2008","wallace-gromit-vengeance-most-fowl-2024","waltz-with-bashir-2008","wanda-1970","when-we-were-kings-1996","whiplash-2014","winter-soldier-1972","witness-for-the-prosecution-1957","wolfwalkers-2020","woman-in-the-dunes-1964","won-t-you-be-my-neighbor-2018","woodstock-1970","yi-yi-2000","yojimbo-1961","your-name-2016","zootopia-2016"]);
 const GH={drama:[262,330],comedy:[40,8],documentary:[188,222],animation:[292,196],crime:[352,276],thriller:[4,248],war:[32,95],romance:[334,14],'sci-fi':[200,262],action:[14,44],noir:[236,258],horror:[356,300],musical:[48,318],adventure:[150,38],western:[26,46],experimental:[168,290],fantasy:[274,178],family:[44,190]};
@@ -1030,14 +1034,15 @@ const metaLine=f=>`${esc(f.d)} · ${dur(f.m)} · ${esc(f.lang)}${f.bw?' · B&amp
 function render(){
  const fa=document.activeElement,fw=fa?.dataset?.w,fin=fw&&fa.closest('#next')?'#next':fw&&fa.closest('#newlist')?'#newlist':'#list';
  draw();
- if(fw&&!document.contains(fa)){const same=document.querySelector(`${fin} [data-w="${fw}"]`);if(same){same.focus({preventScroll:true});const r=same.getBoundingClientRect();if(r.top<document.querySelector('.top').getBoundingClientRect().bottom||r.bottom>innerHeight)same.scrollIntoView({block:'center'})}else(fin==='#next'&&$('next').querySelector('[data-w]')||$(ui.tab==='todo'?'tab-todo':'tab-done'))?.focus()}}
+ if(fw&&!document.contains(fa)){const same=document.querySelector(`${fin} [data-w="${fw}"]`)||document.querySelector(`#list [data-w="${fw}"],#newlist [data-w="${fw}"]`);if(same){same.focus({preventScroll:true});const r=same.getBoundingClientRect();if(r.top<document.querySelector('.top').getBoundingClientRect().bottom||r.bottom>innerHeight)same.scrollIntoView({block:'center'})}else(fin==='#next'&&$('next').querySelector('[data-w]')||$(ui.tab==='todo'?'tab-todo':'tab-done'))?.focus()}}
 function draw(){
  const {M,list,baseRank,sc}=ordered();
  const done=F.filter(f=>watched(f.id));
- $('stats').innerHTML=`<div><b>${list.length}</b><span>still to see</span></div><div><b>${done.length}</b><span>watched together</span></div><div><b>${M.n?M.mean.toFixed(1):'–'}</b><span>your average score</span></div>`;
- const nx=list[0];
+ const batch=F.filter(f=>isNew(f)&&!watched(f.id)).sort((a,b)=>b.added-a.added||a.t.localeCompare(b.t));
+ const fresh2=ui.tab==='todo'?batch.filter(match):batch;
+ $('stats').innerHTML=`<div><b>${list.length+batch.length}</b><span>still to see</span></div><div><b>${done.length}</b><span>watched together</span></div><div><b>${M.n?M.mean.toFixed(1):'–'}</b><span>your average score</span></div>`;
+ const nx=list[0]||batch[0];
  $('next').innerHTML=nx?`${tile(nx,'Up next')}<div class="info"><div class="k">Watch next</div><h2 class="t">${esc(nx.t)} <small style="font:600 18px var(--sans)">${nx.y}</small></h2><div class="m">${metaLine(nx)} · ${easeWord(nx.e)}</div><p>${esc(noteOf(nx)?.a||'')}</p>${noteOf(nx)?`<p class="w">${esc(noteOf(nx).w)}</p>`:''}<button class="btn" data-w="${nx.id}">We watched it</button></div>`:`<div class="info"><h2 class="t">You have seen them all.</h2></div>`;
- const fresh2=list.filter(isNew).sort((a,b)=>b.added-a.added).slice(0,8);
  $('newsec').hidden=!fresh2.length;
  $('newlist').innerHTML=fresh2.map(f=>`<li class="nw">${tile(f,'New')}<h3 class="ti">${esc(f.t)} ${f.y}</h3><div class="meta">${esc(f.score)}</div><button class="btn ghost" data-w="${f.id}">We watched it</button></li>`).join('');
  $('tab-todo').setAttribute('aria-selected',ui.tab==='todo');$('tab-done').setAttribute('aria-selected',ui.tab==='done');
@@ -1049,7 +1054,7 @@ function draw(){
    const mv=baseRank.get(f.id)-i, s=sc.get(f.id);
    const mvTxt=M.n&&mv?`<span class="mv ${mv>0?'up':'dn'}">${mv>0?'▲':'▼'} ${Math.abs(mv)}</span>`:'';
    const why=s.why.length?`<div class="why">${s.why.map(([v,k])=>(v>0?'You liked ':'You were cooler on ')+esc(label(k))).join(' · ')}</div>`:'';
-   return`<li class="row${fresh(f.id)}"><div class="body"><div class="head">${tile(f,'#'+(i+1))}<div><h3 class="ti">${esc(f.t)} <small>${f.y}</small></h3>${mvTxt}<div class="meta">${metaLine(f)}</div><div class="chips">${f.g.map(g=>`<span class="chip">${esc(g)}</span>`).join('')}${srcBadges(f)}</div><div class="ease">${meter(f.e)} ${easeWord(f.e)}</div>${why}</div></div>${aboutHTML(f)}<div class="act"><button class="btn" data-w="${f.id}">We watched it</button></div></div></li>`}).join('')||`<li class="note" style="padding:20px 0">${list.length?'No films match these filters.':'You have seen every film on the list.'}</li>`;
+   return`<li class="row${fresh(f.id)}"><div class="body"><div class="head">${tile(f,'#'+(i+1))}<div><h3 class="ti">${esc(f.t)} <small>${f.y}</small></h3>${mvTxt}<div class="meta">${metaLine(f)}</div><div class="chips">${f.g.map(g=>`<span class="chip">${esc(g)}</span>`).join('')}${srcBadges(f)}</div><div class="ease">${meter(f.e)} ${easeWord(f.e)}</div>${why}</div></div>${aboutHTML(f)}<div class="act"><button class="btn" data-w="${f.id}">We watched it</button></div></div></li>`}).join('')||`<li class="note" style="padding:20px 0">${fresh2.length?'No more matches here. See New &amp; acclaimed above.':list.length?'No films match these filters.':batch.length&&!ui.q&&!ui.genre&&!ui.src&&!ui.len?'Only the new films above are left to watch.':batch.length?'No films match these filters.':'You have seen every film on the list.'}</li>`;
   $('more').hidden=rows.length<=ui.shown;$('less').hidden=ui.shown<=60||rows.length<=60;
  }else{
   $('taste').innerHTML=tasteHTML(M);
@@ -1087,7 +1092,7 @@ function openDlg(id,from){
 }
 function closeDlg(){
  const id=cur;$('dlg').classList.remove('open');document.querySelectorAll('header,.top').forEach(x=>x.inert=false);document.querySelector('main').inert=false;cur=null;render();
- const back=(fromNext&&$('next').querySelector('[data-w]'))||document.querySelector(`#list [data-w="${id}"]`)||$(ui.tab==='todo'?'tab-todo':'tab-done');
+ const back=(fromNext&&$('next').querySelector('[data-w]'))||document.querySelector(`#list [data-w="${id}"],#newlist [data-w="${id}"]`)||$(ui.tab==='todo'?'tab-todo':'tab-done');
  back?.focus();opener=null;fromNext=false}
 
 // persistence: one tiny document per film and field (ratings/<film>~a, ~b, ~w),
@@ -1183,7 +1188,7 @@ addEventListener('keydown',e=>{
   const i=f.indexOf(document.activeElement);
   if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===-1||i===f.length-1)){e.preventDefault();f[0].focus()}}});
 $('tab-todo').onclick=()=>{ui.tab='todo';render()};$('tab-done').onclick=()=>{ui.tab='done';render()};
-{let qt;$('q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{ui.q=e.target.value;ui.shown=60;render();const t=document.querySelector('.tabs');const y=t.getBoundingClientRect().top;if(ui.q&&(y>innerHeight*.6||y<0))t.scrollIntoView({block:'start'})},140)}}
+{let qt;$('q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{ui.q=e.target.value;ui.shown=60;render();const t=document.querySelector(!$('list').querySelector('[data-w]')&&!$('newsec').hidden?'#newsec':'.tabs');const y=t.getBoundingClientRect().top;if(ui.q&&(y>innerHeight*.6||y<0))t.scrollIntoView({block:'start'})},140)}}
 ['genre','src','len'].forEach(k=>$(k).onchange=e=>{ui[k]=e.target.value;ui.shown=60;render()});
 $('more').onclick=()=>{const k=ui.shown;ui.shown+=60;render();$('list').children[k]?.querySelector('button')?.focus()};
 $('less').onclick=()=>{ui.shown=60;render();$('list').scrollIntoView({block:'start'});$('list').querySelector('button')?.focus({preventScroll:true})};
