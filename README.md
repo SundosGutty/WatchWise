@@ -20,6 +20,8 @@ So I stopped scrolling and made our own list. It holds only films that critics a
 - **Two scores, one list.** After a film, we tap "We watched it" and each give it a score from 1 to 10.
 - **The list learns.** Films similar to the ones we loved tend to move up, and films similar to the ones we didn't tend to move down. Each moved film shows ▲ or ▼ with how many places it moved from its spot in the ease order, and the Watched tab shows what the list has learned about our taste.
 - **Any order.** We don't have to follow the list. Whichever film we score, the rest still adjusts.
+- **New acclaimed films every month.** On the 1st of each month, a scheduled Claude task looks for films from the last three months that critics rate very highly (90% or more on Rotten Tomatoes, or 80 or more on Metacritic), checks each score on a second site, and adds up to six of them with their ease score, notes and poster. They show in a "New & acclaimed" row for about two and a half months, and stay in the list after that.
+- **Posters.** Every film card shows its poster, and a coloured title tile when there isn't one.
 
 ## The hard parts
 
@@ -47,11 +49,11 @@ We use it in two places: on the sofa from our phones, and on the computer. So th
 
 ## What I improved
 
-**The design.** The first version was bright and busy. I redesigned it to feel calmer and more personal, so it now reflects my own taste with a hint of my culture. The movement is gentle, and it stops completely on devices set to reduce motion.
+**The design.** The first version was bright and busy. I redesigned it a few times, and it now feels like a night at the cinema: a soft charcoal background, popcorn-yellow accents, film posters on every card, and a 3D popcorn bucket that bobs, turns and pops a few kernels (you can also spin it or tap it). Each heading uses a single colour. The movement stops completely on devices set to reduce motion.
 
 ## What's next
 
-- **New films from around the world, added automatically.** I'd like the app to use an API to find new releases from any country, check that reliable critics rate them highly, and add only those. Each new film would get its ease score and slot into the right place in our list.
+- **A monthly check that doesn't need my laptop.** For now the monthly task runs on my Mac, and a backup check in the cloud emails me if it missed a month, with a link to run it again. Next I want the whole task to run in the cloud.
 
 ## Use it yourself
 
@@ -74,3 +76,5 @@ When you watch a new film, change the icon to that film's picture by removing th
 - `index.html`: the whole app in one file (the films, the notes, the ordering and the design).
 - `notes.txt`: the "what it's about" and "why it's a must-see" text for each film, one line per film.
 - `docs/screenshots/`: images for this README.
+
+The film posters aren't in this repository, because they belong to the films' studios. Without them, each card shows a coloured title tile.
